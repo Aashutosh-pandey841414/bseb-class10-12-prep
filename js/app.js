@@ -95,6 +95,7 @@
     updateBookmarkBadge();
     startNewQuiz();
     renderPyqs();
+    refreshNoteFilters();
     renderNotes();
     renderBookmarks();
   }
@@ -159,6 +160,7 @@
     });
     startNewQuiz();
     renderPyqs();
+    refreshNoteFilters();
     renderNotes();
   }
 
@@ -564,10 +566,51 @@
   }
 
   // ==================== SHORT NOTES ====================
-  function renderNotes() {
-    const filtered = DATA.notes.filter(
+  function refreshNoteFilters() {
+    const unitSelect = document.getElementById("notesUnitFilter");
+    const chapterSelect = document.getElementById("notesChapterFilter");
+
+    const subNotes = DATA.notes.filter(
       (n) => state.selectedSubject === "all" || n.subject === state.selectedSubject
     );
+
+    const units = Array.from(new Set(subNotes.map((n) => n.unit).filter(Boolean)));
+    const prevUnit = unitSelect.value;
+    unitSelect.innerHTML = `<option value="all">सभी भाग (${units.length})</option>` +
+      units.map((u) => `<option value="${escapeHTML(u)}">${escapeHTML(u)}</option>`).join("");
+    unitSelect.value = units.includes(prevUnit) ? prevUnit : "all";
+
+    refreshNoteChapterDropdown();
+  }
+
+  function refreshNoteChapterDropdown() {
+    const unitVal = document.getElementById("notesUnitFilter").value;
+    const chapterSelect = document.getElementById("notesChapterFilter");
+
+    const matching = DATA.notes.filter((n) => {
+      const subOk = state.selectedSubject === "all" || n.subject === state.selectedSubject;
+      const unitOk = unitVal === "all" || n.unit === unitVal;
+      return subOk && unitOk;
+    });
+
+    const prevChapter = chapterSelect.value;
+    chapterSelect.innerHTML = `<option value="all">सभी अध्याय (${matching.length})</option>` +
+      matching.map((n) => `<option value="${escapeHTML(n.id)}">${escapeHTML(n.chapter)}</option>`).join("");
+    chapterSelect.value = matching.some((n) => n.id === prevChapter) ? prevChapter : "all";
+  }
+
+  function renderNotes() {
+    const unitVal = document.getElementById("notesUnitFilter").value;
+    const chapterVal = document.getElementById("notesChapterFilter").value;
+
+    const filtered = DATA.notes.filter((n) => {
+      const subOk = state.selectedSubject === "all" || n.subject === state.selectedSubject;
+      const unitOk = unitVal === "all" || n.unit === unitVal;
+      const chapOk = chapterVal === "all" || n.id === chapterVal;
+      return subOk && unitOk && chapOk;
+    });
+
+    document.getElementById("notesCountBadge").textContent = `${filtered.length} अध्याय`;
     const grid = document.getElementById("notesGrid");
 
     if (filtered.length === 0) {
@@ -582,7 +625,10 @@
         return `
         <article class="note-card">
           <div class="question-meta">
-            <span class="badge badge-info">${sub.icon} ${escapeHTML(sub.name)}</span>
+            <div class="meta-tags">
+              <span class="badge badge-info">${sub.icon} ${escapeHTML(sub.name)}</span>
+              ${n.unit ? `<span class="badge badge-warn">${escapeHTML(n.unit)}</span>` : ""}
+            </div>
             <button class="bookmark-btn no-print ${saved ? "saved" : ""}" data-bookmark-id="${n.id}">
               ${saved ? "★ सहेजा गया" : "☆ सहेजें"}
             </button>
@@ -838,7 +884,12 @@
       }
     });
 
-    // Print Notes
+    // Notes Filters & Print
+    document.getElementById("notesUnitFilter").addEventListener("change", () => {
+      refreshNoteChapterDropdown();
+      renderNotes();
+    });
+    document.getElementById("notesChapterFilter").addEventListener("change", renderNotes);
     document.getElementById("printNotesBtn").addEventListener("click", () => window.print());
 
     // Global Bookmark delegation
