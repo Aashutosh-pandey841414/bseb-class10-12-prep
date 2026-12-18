@@ -17,6 +17,150 @@
     { id: "chk-5", text: "सहेजे गए (Bookmark) कठिन प्रश्नों का त्वरित रिवीजन करें", done: false }
   ];
 
+  const CHAPTER_ORDER = {
+    science: [
+      "रासायनिक अभिक्रियाएँ एवं समीकरण",
+      "अम्ल, क्षारक एवं लवण",
+      "धातु एवं अधातु",
+      "कार्बन एवं उसके यौगिक",
+      "तत्वों का आवर्त वर्गीकरण",
+      "जैव प्रक्रम",
+      "नियंत्रण एवं समन्वय",
+      "जीव जनन कैसे करते हैं",
+      "आनुवंशिकता एवं जैव विकास",
+      "प्रकाश का परावर्तन तथा अपवर्तन",
+      "मानव नेत्र तथा रंगबिरंगा संसार",
+      "विद्युत",
+      "विद्युत धारा के चुंबकीय प्रभाव",
+      "ऊर्जा के स्रोत",
+      "हमारा पर्यावरण",
+      "प्राकृतिक संसाधनों का प्रबंधन"
+    ],
+    math: [
+      "वास्तविक संख्याएँ",
+      "बहुपद",
+      "दो चर वाले रैखिक समीकरण",
+      "द्विघात समीकरण",
+      "समांतर श्रेढ़ी (AP)",
+      "त्रिभुज",
+      "निर्देशांक ज्यामिति",
+      "त्रिकोणमिति",
+      "त्रिकोणमिति के अनुप्रयोग",
+      "वृत्त",
+      "रचनाएँ",
+      "वृत्तों से संबंधित क्षेत्रफल",
+      "पृष्ठीय क्षेत्रफल और आयतन",
+      "सांख्यिकी",
+      "प्रायिकता"
+    ],
+    sst: [
+      "इतिहास: यूरोप में राष्ट्रवाद",
+      "इतिहास: समाजवाद एवं साम्यवाद",
+      "इतिहास: हिंद-चीन में राष्ट्रवादी आंदोलन",
+      "इतिहास: भारत में राष्ट्रवाद",
+      "इतिहास: अर्थव्यवस्था और आजीविका",
+      "इतिहास: शहरीकरण एवं शहरी जीवन",
+      "इतिहास: व्यापार और भूमंडलीकरण",
+      "इतिहास: संस्कृति एवं मुद्रण",
+      "भूगोल: संसाधन एवं विकास",
+      "भूगोल: जल संसाधन",
+      "भूगोल: वन एवं वन्यजीव",
+      "भूगोल: कृषि",
+      "भूगोल: खनिज संसाधन",
+      "भूगोल: ऊर्जा संसाधन",
+      "भूगोल: निर्माण उद्योग",
+      "भूगोल: परिवहन एवं संचार",
+      "भूगोल: बिहार एवं कृषि",
+      "भूगोल: मानचित्र अध्ययन",
+      "नागरिक शास्त्र: सत्ता की साझेदारी",
+      "नागरिक शास्त्र: संघवाद",
+      "नागरिक शास्त्र: स्थानीय स्वशासन",
+      "नागरिक शास्त्र: लोकतंत्र के जनसंघर्ष",
+      "नागरिक शास्त्र: लोकतंत्र की उपलब्धियाँ",
+      "नागरिक शास्त्र: लोकतंत्र की चुनौतियाँ",
+      "अर्थशास्त्र: अर्थव्यवस्था एवं विकास",
+      "अर्थशास्त्र: मुद्रा एवं साख",
+      "अर्थशास्त्र: वित्तीय संस्थाएँ",
+      "अर्थशास्त्र: सेवाएँ एवं रोजगार",
+      "अर्थशास्त्र: वैश्वीकरण",
+      "अर्थशास्त्र: उपभोक्ता जागरण",
+      "आपदा प्रबंधन"
+    ],
+    hindi: [
+      "गोधूलि: श्रम विभाजन और जाति प्रथा",
+      "गोधूलि: विष के दाँत",
+      "गोधूलि: भारत से हम क्या सीखें",
+      "गोधूलि: नाखून क्यों बढ़ते हैं",
+      "गोधूलि: नागरी लिपि",
+      "गोधूलि: बहादुर",
+      "गोधूलि: परंपरा का मूल्यांकन",
+      "गोधूलि: जित-जित मैं निरखत हूँ",
+      "गोधूलि: आविन्यों",
+      "गोधूलि: मछली",
+      "गोधूलि: नौबतखाने में इबादत",
+      "गोधूलि: शिक्षा और संस्कृति",
+      "गोधूलि काव्यखंड",
+      "वर्णिका: दही वाली मंगम्मा",
+      "वर्णिका: ढहते विश्वास",
+      "वर्णिका: माँ",
+      "वर्णिका: नगर",
+      "वर्णिका: धरती कब तक घूमेगी",
+      "हिंदी व्याकरण: वर्ण व कारक",
+      "हिंदी व्याकरण: संज्ञा, सर्वनाम व विशेषण",
+      "हिंदी व्याकरण: संधि एवं समास",
+      "हिंदी व्याकरण: समास",
+      "हिंदी व्याकरण: उपसर्ग एवं प्रत्यय",
+      "हिंदी व्याकरण: शब्द भेद व पर्यायवाची",
+      "हिंदी व्याकरण: मुहावरे व वाक्य"
+    ],
+    sanskrit: [
+      "पीयूषम्: मंगलम्",
+      "पीयूषम्: पाटलिपुत्रवैभवम्",
+      "पीयूषम्: अलसकथा",
+      "पीयूषम्: संस्कृतसाहित्ये लेखिकाः",
+      "पीयूषम्: भारतमहिमा",
+      "पीयूषम्: भारतीयसंस्काराः",
+      "पीयूषम्: नीतिश्लोकाः",
+      "पीयूषम्: कर्मवीर कथा",
+      "पीयूषम्: स्वामी दयानन्दः",
+      "पीयूषम्: मन्दाकिनीवर्णनम्",
+      "पीयूषम्: व्याघ्रपथिककथा",
+      "पीयूषम्: कर्णस्य दानवीरता",
+      "पीयूषम्: विश्वशान्तिः",
+      "पीयूषम्: शास्त्रकाराः",
+      "संस्कृत व्याकरण: लकार व विभक्ति",
+      "संस्कृत व्याकरण: उपसर्ग व प्रत्यय",
+      "संस्कृत व्याकरण: संधि व समास",
+      "संस्कृत व्याकरण: अनुवाद एवं शब्दरूप"
+    ],
+    english: [
+      "Prose: The Pace for Living",
+      "Prose: Me and the Ecology Bit",
+      "Prose: Gillu",
+      "Prose: What is Wrong with Indian Films",
+      "Prose: Acceptance Speech",
+      "Prose: Once Upon a Time",
+      "Prose: The Unity of Indian Culture",
+      "Prose: Little Girls Wiser Than Men",
+      "Poetry: God Made the Country",
+      "Poetry: Ode on Solitude",
+      "Poetry: Polythene Bag",
+      "Poetry: Thinner Than a Crescent",
+      "Poetry: The Empty Heart",
+      "Poetry: Koel",
+      "Poetry: The Sleeping Porter",
+      "Poetry: Martha",
+      "English Grammar: Voice & Tense",
+      "English Grammar: Narration",
+      "English Grammar: Prepositions",
+      "English Grammar: Subject-Verb Agreement",
+      "English Grammar: Articles & Modals",
+      "English Grammar: Conjunctions & Clauses",
+      "English Grammar: Spelling",
+      "English Grammar: Vocabulary & Translation"
+    ]
+  };
+
   // App State
   const state = {
     activeTab: "home",
@@ -94,7 +238,8 @@
     updateDashboardStats();
     updateBookmarkBadge();
     refreshMcqChapterDropdown();
-    startNewQuiz();
+    renderMcqChapterDirectory();
+    showMcqDirectory();
     renderPyqs();
     refreshNoteFilters();
     renderNotes();
@@ -165,7 +310,8 @@
       pill.classList.toggle("active", pill.dataset.subject === subjectId);
     });
     refreshMcqChapterDropdown();
-    startNewQuiz();
+    renderMcqChapterDirectory();
+    showMcqDirectory();
     renderPyqs();
     refreshNoteFilters();
     renderNotes();
@@ -257,7 +403,11 @@
     }
     saveJSON(STORAGE_KEYS.bookmarks, state.bookmarks);
     updateBookmarkBadge();
-    renderCurrentQuestion();
+    if (state.quiz.mode === "list") {
+      renderQuizList();
+    } else {
+      renderCurrentQuestion();
+    }
     renderPyqs();
     renderNotes();
     if (state.activeTab === "bookmarks") renderBookmarks();
@@ -268,23 +418,117 @@
   }
 
   // ==================== MCQ QUIZ ENGINE ====================
+  function getOrderedSubjectChapters(subjectId) {
+    const subMcqs = DATA.mcqs.filter(
+      (q) => subjectId === "all" || q.subject === subjectId
+    );
+    const chapterMap = {};
+    subMcqs.forEach((q) => {
+      if (!chapterMap[q.chapter]) {
+        chapterMap[q.chapter] = {
+          subject: q.subject,
+          chapter: q.chapter,
+          total: 0,
+          vvi: 0
+        };
+      }
+      chapterMap[q.chapter].total += 1;
+      if (q.vvi) chapterMap[q.chapter].vvi += 1;
+    });
+
+    const entries = Object.values(chapterMap);
+    const subIndex = (id) => DATA.subjects.findIndex((s) => s.id === id);
+
+    entries.sort((a, b) => {
+      if (a.subject !== b.subject) {
+        return subIndex(a.subject) - subIndex(b.subject);
+      }
+      const order = CHAPTER_ORDER[a.subject] || [];
+      const ia = order.indexOf(a.chapter);
+      const ib = order.indexOf(b.chapter);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.chapter.localeCompare(b.chapter);
+    });
+
+    return { entries, totalCount: subMcqs.length };
+  }
+
+  function renderMcqChapterDirectory() {
+    const { entries, totalCount } = getOrderedSubjectChapters(state.selectedSubject);
+    const titleEl = document.getElementById("mcqDirectoryTitle");
+    const subEl = document.getElementById("mcqDirectorySub");
+    const cardsEl = document.getElementById("mcqChapterCards");
+
+    if (state.selectedSubject === "all") {
+      titleEl.textContent = `📚 सभी विषयों के अध्यायवार MCQ (${totalCount} प्रश्न)`;
+      subEl.textContent = "ऊपर से कोई एक विषय चुनें या नीचे किसी भी अध्याय पर क्लिक करके अभ्यास शुरू करें।";
+    } else {
+      const sub = getSubjectObj(state.selectedSubject);
+      titleEl.textContent = `${sub.icon} ${sub.name} — अध्यायवार MCQ (${entries.length} अध्याय, कुल ${totalCount} प्रश्न)`;
+      subEl.textContent = "किसी भी अध्याय के प्रश्न पढ़ने या क्विज़ खेलने के लिए नीचे से चुनें।";
+    }
+
+    cardsEl.innerHTML = entries
+      .map((item, idx) => {
+        const sub = getSubjectObj(item.subject);
+        return `
+        <article class="chapter-card" style="--accent:${sub.color}">
+          <div>
+            <div class="question-meta" style="margin-bottom:6px;">
+              <span class="badge badge-info">${sub.icon} ${escapeHTML(sub.name)} • पाठ ${idx + 1}</span>
+              <span class="badge badge-warn">${item.total} MCQ${item.vvi ? ` • ${item.vvi} VVI` : ""}</span>
+            </div>
+            <h3 class="chapter-card-title">${escapeHTML(item.chapter)}</h3>
+          </div>
+          <div class="chapter-card-actions">
+            <button class="btn btn-primary btn-sm" data-chap-start="${escapeHTML(item.chapter)}" data-chap-subject="${item.subject}" data-chap-mode="practice">📝 क्विज़ खेलें</button>
+            <button class="btn btn-outline btn-sm" data-chap-start="${escapeHTML(item.chapter)}" data-chap-subject="${item.subject}" data-chap-mode="list">📖 प्रश्न पढ़ें</button>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  function showMcqDirectory() {
+    stopTimer();
+    document.getElementById("mcqChapterDirectory").classList.remove("hidden");
+    document.getElementById("mcqQuizWrapper").classList.add("hidden");
+  }
+
+  function openMcqChapter(chapterVal, modeVal, subjectHint) {
+    if (subjectHint && state.selectedSubject === "all") {
+      state.selectedSubject = subjectHint;
+      document.querySelectorAll(".subject-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.subject === subjectHint);
+      });
+      refreshMcqChapterDropdown();
+      renderMcqChapterDirectory();
+      renderPyqs();
+      refreshNoteFilters();
+      renderNotes();
+    }
+
+    document.getElementById("mcqChapterDirectory").classList.add("hidden");
+    document.getElementById("mcqQuizWrapper").classList.remove("hidden");
+    document.getElementById("mcqChapterFilter").value = chapterVal;
+    document.getElementById("mcqModeSelect").value = modeVal;
+    document.getElementById("mcqCountSelect").value = "all";
+    document.getElementById("mcqVviOnly").checked = false;
+    startNewQuiz();
+  }
+
   function refreshMcqChapterDropdown() {
     const select = document.getElementById("mcqChapterFilter");
-    const subMcqs = DATA.mcqs.filter(
-      (q) => state.selectedSubject === "all" || q.subject === state.selectedSubject
-    );
-
-    const counts = {};
-    subMcqs.forEach((q) => {
-      counts[q.chapter] = (counts[q.chapter] || 0) + 1;
-    });
-    const chapters = Object.keys(counts);
+    const { entries, totalCount } = getOrderedSubjectChapters(state.selectedSubject);
+    const chapters = entries.map((e) => e.chapter);
     const prev = select.value;
 
     select.innerHTML =
-      `<option value="all">सभी अध्याय (${subMcqs.length})</option>` +
-      chapters
-        .map((ch) => `<option value="${escapeHTML(ch)}">${escapeHTML(ch)} (${counts[ch]})</option>`)
+      `<option value="all">सभी अध्याय (${totalCount})</option>` +
+      entries
+        .map((e) => `<option value="${escapeHTML(e.chapter)}">${escapeHTML(e.chapter)} (${e.total})</option>`)
         .join("");
 
     select.value = chapters.includes(prev) ? prev : "all";
@@ -311,7 +555,9 @@
       return subOk && chapOk && vviOk;
     });
 
-    pool = shuffleArray(pool);
+    if (mode !== "list" && chapterVal === "all") {
+      pool = shuffleArray(pool);
+    }
     if (countVal !== "all") {
       pool = pool.slice(0, Number(countVal));
     }
@@ -327,9 +573,21 @@
     };
 
     document.getElementById("quizSummaryArea").classList.add("hidden");
-    document.getElementById("quizArea").classList.remove("hidden");
-
+    const quizArea = document.getElementById("quizArea");
+    const listArea = document.getElementById("quizListArea");
     const timerBadge = document.getElementById("quizTimerBadge");
+
+    if (mode === "list") {
+      timerBadge.classList.add("hidden");
+      quizArea.classList.add("hidden");
+      listArea.classList.remove("hidden");
+      renderQuizList();
+      return;
+    }
+
+    listArea.classList.add("hidden");
+    quizArea.classList.remove("hidden");
+
     if (mode === "exam" && pool.length > 0) {
       timerBadge.classList.remove("hidden");
       timerBadge.textContent = `⏱️ ${formatTime(state.quiz.timerSeconds)}`;
@@ -345,6 +603,57 @@
     }
 
     renderCurrentQuestion();
+  }
+
+  function renderQuizList() {
+    const listArea = document.getElementById("quizListArea");
+    const qs = state.quiz.questions;
+    document.getElementById("quizProgressBadge").textContent = `कुल ${qs.length} प्रश्न`;
+    document.getElementById("quizScoreBadge").textContent = "पठन मोड";
+
+    if (qs.length === 0) {
+      listArea.innerHTML = `<div class="card"><p>चयनित फ़िल्टर के लिए कोई MCQ उपलब्ध नहीं है।</p></div>`;
+      return;
+    }
+
+    const keys = ["A", "B", "C", "D"];
+    listArea.innerHTML = qs
+      .map((q, idx) => {
+        const sub = getSubjectObj(q.subject);
+        const saved = isBookmarked(q.id);
+        return `
+        <article class="pyq-card">
+          <div class="question-meta">
+            <div class="meta-tags">
+              <span class="badge badge-info">${sub.icon} ${escapeHTML(sub.name)}</span>
+              <span class="badge badge-warn">${escapeHTML(q.chapter)}</span>
+              ${q.vvi ? `<span class="badge badge-danger">VVI</span>` : ""}
+            </div>
+            <button class="bookmark-btn ${saved ? "saved" : ""}" data-bookmark-id="${q.id}">
+              ${saved ? "★ सहेजा गया" : "☆ सहेजें"}
+            </button>
+          </div>
+          <p class="pyq-question">प्र. ${idx + 1}: ${escapeHTML(q.question)}</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:10px;">
+            ${q.options
+              .map(
+                (opt, i) => `
+              <div style="padding:8px 11px; border-radius:8px; border:1px solid ${
+                i === q.answer ? "var(--success)" : "var(--border)"
+              }; background:${i === q.answer ? "var(--success-soft)" : "var(--surface-alt)"}; font-weight:${
+                  i === q.answer ? "700" : "400"
+                };">
+                <strong>${keys[i]}.</strong> ${escapeHTML(opt)} ${i === q.answer ? "✅" : ""}
+              </div>`
+              )
+              .join("")}
+          </div>
+          <div class="explanation-box" style="margin-top:8px;">
+            <strong>व्याख्या:</strong> ${escapeHTML(q.explanation)}
+          </div>
+        </article>`;
+      })
+      .join("");
   }
 
   function updateQuizBadges() {
@@ -869,7 +1178,16 @@
       renderChecklist();
     });
 
-    // Quiz controls
+    // Quiz & Chapter Directory controls
+    document.getElementById("mcqChapterCards").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chap-start]");
+      if (!btn) return;
+      openMcqChapter(btn.dataset.chapStart, btn.dataset.chapMode, btn.dataset.chapSubject);
+    });
+    document.getElementById("startFullSubjectMcqBtn").addEventListener("click", () => {
+      openMcqChapter("all", "practice");
+    });
+    document.getElementById("backToMcqChaptersBtn").addEventListener("click", showMcqDirectory);
     document.getElementById("mcqChapterFilter").addEventListener("change", startNewQuiz);
     document.getElementById("mcqModeSelect").addEventListener("change", startNewQuiz);
     document.getElementById("mcqCountSelect").addEventListener("change", startNewQuiz);
