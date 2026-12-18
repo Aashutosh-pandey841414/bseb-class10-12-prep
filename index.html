@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बिहार बोर्ड कक्षा 10 — मैट्रिक परीक्षा तैयारी पोर्टल (MCQ, PYQ &amp; Short Notes)</title>
+  <meta name="description" content="BSEB बिहार बोर्ड कक्षा 10 (मैट्रिक) परीक्षा की संपूर्ण तैयारी: सभी विषयों के VVI MCQ, पिछले वर्षों के प्रश्न (PYQ) और संक्षिप्त नोट्स हिंदी माध्यम में।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar no-print">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-badge">BSEB</span>
+        <div class="brand-text">
+          <strong>मैट्रिक तैयारी 10वीं</strong>
+          <small>बिहार बोर्ड • हिंदी माध्यम</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="मुख्य नेविगेशन">
+        <button class="nav-btn active" data-tab="home">🏠 होम</button>
+        <button class="nav-btn" data-tab="mcq">📝 MCQ अभ्यास</button>
+        <button class="nav-btn" data-tab="pyq">📚 PYQ बैंक</button>
+        <button class="nav-btn" data-tab="notes">📖 शॉर्ट नोट्स</button>
+        <button class="nav-btn" data-tab="bookmarks">⭐ सहेजे गए (<span id="bookmarkCount">0</span>)</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" title="डार्क / लाइट थीम बदलें" aria-label="थीम बदलें">🌙</button>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" title="मेनू खोलें" aria-label="मेनू">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Global Search & Subject Filter Bar (Visible on content tabs or always accessible) -->
+    <section class="global-toolbar no-print" id="globalToolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="विषय, अध्याय, सूत्र, प्रश्न या कीवर्ड खोजें (जैसे: ओम का नियम, त्रिकोणमिति, असहयोग)..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-search hidden" title="खोज साफ़ करें">✕</button>
+      </div>
+      <div class="subject-pills" id="subjectPills" role="tablist" aria-label="विषय चुनें">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Search Results Overlay Panel -->
+    <section id="searchResultsPanel" class="card hidden no-print">
+      <div class="panel-header">
+        <h2>खोज परिणाम (<span id="searchResultCount">0</span>)</h2>
+        <button id="closeSearchResults" class="btn btn-outline btn-sm">बंद करें ✕</button>
+      </div>
+      <div id="searchResultsList" class="search-results-list"></div>
+    </section>
+
+    <!-- TAB 1: HOME / DASHBOARD -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="pill-tag">🎯 लक्ष्य: 450+ अंक (प्रथम श्रेणी)</span>
+          <h1>बिहार बोर्ड कक्षा 10 मैट्रिक परीक्षा की स्मार्ट तैयारी</h1>
+          <p>
+            कम समय में सटीक रिवीजन के लिए सभी 6 विषयों के <strong>VVI वस्तुनिष्ठ प्रश्न (MCQ)</strong>,
+            <strong>पिछले वर्षों के हल प्रश्न-पत्र (PYQ)</strong> और <strong>परीक्षा-पयोगी शॉर्ट नोट्स</strong> एक ही जगह।
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-jump="mcq">📝 अभी MCQ टेस्ट शुरू करें</button>
+            <button class="btn btn-secondary" data-jump="notes">📖 शॉर्ट नोट्स पढ़ें</button>
+            <button class="btn btn-outline" data-jump="pyq">📚 PYQ देखें</button>
+          </div>
+        </div>
+        <div class="hero-stats-box">
+          <h3>📊 आपकी तैयारी का स्कोरकार्ड</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-num" id="statAttempted">0</span>
+              <span class="stat-label">हल किए गए MCQ</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statAccuracy">0%</span>
+              <span class="stat-label">सटीकता (Accuracy)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statTotalContent">0+</span>
+              <span class="stat-label">कुल प्रश्न व नोट्स</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="statDaysLeft">--</span>
+              <span class="stat-label">परीक्षा शेष दिन</span>
+            </div>
+          </div>
+          <div class="exam-date-row">
+            <label for="examDateInput">परीक्षा तिथि सेट करें:</label>
+            <input type="date" id="examDateInput" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Overview Cards -->
+      <div class="section-heading">
+        <h2>📚 सभी विषय (All BSEB Class 10 Subjects)</h2>
+        <p>किसी भी विषय को चुनकर उसके MCQ, PYQ और नोट्स सीधे खोलें</p>
+      </div>
+      <div class="subjects-grid" id="homeSubjectsGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- BSEB Pattern & Study Checklist -->
+      <div class="two-col-grid">
+        <div class="card">
+          <h3>📋 बिहार बोर्ड (BSEB) परीक्षा पैटर्न व रणनीति</h3>
+          <ul class="pattern-list">
+            <li><strong>50% वस्तुनिष्ठ (Objective):</strong> गणित, हिंदी, संस्कृत, अंग्रेजी में 100 में से कोई <strong>50 प्रश्न</strong> (1 अंक प्रत्येक) करने होते हैं।</li>
+            <li><strong>विज्ञान व सामाजिक विज्ञान:</strong> 80 वस्तुनिष्ठ प्रश्नों में से कोई <strong>40 प्रश्न</strong> करने होते हैं (20 अंक प्रैक्टिकल/आंतरिक मूल्यांकन के)।</li>
+            <li><strong>लघु उत्तरीय (2 अंक) व दीर्घ उत्तरीय (5 अंक):</strong> साफ-सुथरी लिखावट, बिंदुवार उत्तर और आवश्यक चित्र/सूत्र लिखने से पूरे अंक मिलते हैं।</li>
+            <li><strong>सफलता का मंत्र:</strong> पहले शॉर्ट नोट्स से अध्याय दोहराएं → फिर PYQ से पूछे गए पैटर्न समझें → अंत में टाइमर के साथ MCQ मॉक टेस्ट दें।</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="panel-header">
+            <h3>✅ दैनिक रिवीजन चेकलिस्ट</h3>
+            <button id="resetChecklistBtn" class="btn btn-outline btn-sm">रीसेट</button>
+          </div>
+          <div id="dailyChecklist" class="checklist">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MCQ PRACTICE & MOCK TEST -->
+    <section id="tab-mcq" class="tab-panel">
+      <div class="card mode-bar">
+        <div class="mode-controls">
+          <div>
+            <label for="mcqModeSelect">अभ्यास मोड:</label>
+            <select id="mcqModeSelect">
+              <option value="practice">अभ्यास मोड (तुरंत उत्तर व व्याख्या)</option>
+              <option value="exam">मॉक टेस्ट मोड (टाइमर के साथ, अंत में परिणाम)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mcqCountSelect">प्रश्नों की संख्या:</label>
+            <select id="mcqCountSelect">
+              <option value="all">सभी उपलब्ध प्रश्न</option>
+              <option value="10">10 प्रश्न (क्विक टेस्ट)</option>
+              <option value="20">20 प्रश्न (मिनी टेस्ट)</option>
+            </select>
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="mcqVviOnly" />
+            <span>केवल VVI प्रश्न</span>
+          </label>
+        </div>
+        <div class="quiz-live-bar">
+          <span class="badge badge-info" id="quizProgressBadge">प्रश्न 0 / 0</span>
+          <span class="badge badge-success" id="quizScoreBadge">सही: 0</span>
+          <span class="badge badge-warn hidden" id="quizTimerBadge">⏱️ 00:00</span>
+          <button id="restartQuizBtn" class="btn btn-outline btn-sm">🔄 नया टेस्ट</button>
+        </div>
+      </div>
+
+      <div id="quizArea" class="quiz-area">
+        <!-- Active Question Card -->
+      </div>
+
+      <div id="quizSummaryArea" class="card hidden">
+        <!-- Exam Mode Summary -->
+      </div>
+    </section>
+
+    <!-- TAB 3: PYQ BANK -->
+    <section id="tab-pyq" class="tab-panel">
+      <div class="card filter-bar">
+        <div class="mode-controls">
+          <div>
+            <label for="pyqYearFilter">वर्ष चुनें:</label>
+            <select id="pyqYearFilter">
+              <option value="all">सभी वर्ष (2018 - 2025)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pyqTypeFilter">प्रश्न प्रकार:</label>
+            <select id="pyqTypeFilter">
+              <option value="all">सभी प्रकार</option>
+              <option value="objective">वस्तुनिष्ठ (1 अंक)</option>
+              <option value="short">लघु उत्तरीय (2 अंक)</option>
+              <option value="long">दीर्घ उत्तरीय (5 अंक)</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-stats">
+          <span class="badge badge-info" id="pyqCountBadge">0 प्रश्न</span>
+          <button id="expandAllPyqBtn" class="btn btn-outline btn-sm">सभी उत्तर दिखाएं / छिपाएं</button>
+        </div>
+      </div>
+
+      <div id="pyqList" class="pyq-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 4: SHORT NOTES & FORMULAS -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="card filter-bar no-print">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem;">📖 परीक्षा उपयोगी संक्षिप्त नोट्स व सूत्र</h2>
+          <p class="muted" style="margin:0.2rem 0 0;">तेज़ रिवीजन के लिए अध्यायवार मुख्य बिंदु — आप इन्हें प्रिंट या PDF के रूप में सेव भी कर सकते हैं।</p>
+        </div>
+        <button id="printNotesBtn" class="btn btn-primary btn-sm">🖨️ नोट्स प्रिंट / PDF सेव करें</button>
+      </div>
+
+      <div id="notesGrid" class="notes-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 5: BOOKMARKS -->
+    <section id="tab-bookmarks" class="tab-panel">
+      <div class="card filter-bar">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem;">⭐ सहेजे गए महत्वपूर्ण प्रश्न व नोट्स</h2>
+          <p class="muted" style="margin:0.2rem 0 0;">परीक्षा से ठीक पहले रिवीजन के लिए बुकमार्क किए गए आइटम।</p>
+        </div>
+        <button id="clearBookmarksBtn" class="btn btn-outline btn-sm">सभी हटाएं</button>
+      </div>
+      <div id="bookmarksList" class="bookmarks-list">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <p><strong>BSEB कक्षा 10 मैट्रिक तैयारी पोर्टल</strong> — बिहार विद्यालय परीक्षा समिति (SCERT/NCERT पाठ्यक्रम पर आधारित)</p>
+      <p class="muted">नोट: आपका अभ्यास डेटा (स्कोर, बुकमार्क और चेकलिस्ट) आपके ब्राउज़र में सुरक्षित रहता है और बिना इंटरनेट के भी काम करता है।</p>
+    </div>
+  </footer>
+
+  <!-- Data Modules (Global namespace for seamless offline file:// compatibility) -->
+  <script>
+    window.BSEB_DATA = {
+      subjects: [
+        { id: "science", name: "विज्ञान", english: "Science", icon: "🔬", color: "#0ea5e9", desc: "भौतिकी, रसायन शास्त्र और जीव विज्ञान" },
+        { id: "math", name: "गणित", english: "Mathematics", icon: "📐", color: "#8b5cf6", desc: "सूत्र, प्रमेय, त्रिकोणमिति, ज्यामिति व सांख्यिकी" },
+        { id: "sst", name: "सामाजिक विज्ञान", english: "Social Science", icon: "🌍", color: "#10b981", desc: "इतिहास, भूगोल, राजनीति, अर्थशास्त्र व आपदा प्रबंधन" },
+        { id: "hindi", name: "हिंदी", english: "Hindi", icon: "✍️", color: "#f59e0b", desc: "गोधूलि भाग-2, वर्णिका भाग-2 एवं हिंदी व्याकरण" },
+        { id: "sanskrit", name: "संस्कृत", english: "Sanskrit", icon: "🕉️", color: "#ec4899", desc: "पीयूषम् भाग-2, श्लोक, अनुवाद व संस्कृत व्याकरण" },
+        { id: "english", name: "अंग्रेजी", english: "English", icon: "📘", color: "#6366f1", desc: "Panorama Part-2, Prose, Poetry व Grammar" }
+      ],
+      mcqs: [],
+      pyqs: [],
+      notes: []
+    };
+  </script>
+  <script src="js/data-science.js"></script>
+  <script src="js/data-math.js"></script>
+  <script src="js/data-sst.js"></script>
+  <script src="js/data-languages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
