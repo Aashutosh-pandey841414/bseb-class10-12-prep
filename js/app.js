@@ -93,6 +93,7 @@
     bindEvents();
     updateDashboardStats();
     updateBookmarkBadge();
+    refreshMcqChapterDropdown();
     startNewQuiz();
     renderPyqs();
     refreshNoteFilters();
@@ -149,6 +150,11 @@
     });
     document.getElementById("navLinks").classList.remove("open");
 
+    const floatHome = document.getElementById("floatingHomeBtn");
+    if (floatHome) {
+      floatHome.classList.toggle("hidden", tabId === "home");
+    }
+
     if (tabId === "bookmarks") renderBookmarks();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -158,6 +164,7 @@
     document.querySelectorAll(".subject-pill").forEach((pill) => {
       pill.classList.toggle("active", pill.dataset.subject === subjectId);
     });
+    refreshMcqChapterDropdown();
     startNewQuiz();
     renderPyqs();
     refreshNoteFilters();
@@ -261,6 +268,28 @@
   }
 
   // ==================== MCQ QUIZ ENGINE ====================
+  function refreshMcqChapterDropdown() {
+    const select = document.getElementById("mcqChapterFilter");
+    const subMcqs = DATA.mcqs.filter(
+      (q) => state.selectedSubject === "all" || q.subject === state.selectedSubject
+    );
+
+    const counts = {};
+    subMcqs.forEach((q) => {
+      counts[q.chapter] = (counts[q.chapter] || 0) + 1;
+    });
+    const chapters = Object.keys(counts);
+    const prev = select.value;
+
+    select.innerHTML =
+      `<option value="all">सभी अध्याय (${subMcqs.length})</option>` +
+      chapters
+        .map((ch) => `<option value="${escapeHTML(ch)}">${escapeHTML(ch)} (${counts[ch]})</option>`)
+        .join("");
+
+    select.value = chapters.includes(prev) ? prev : "all";
+  }
+
   function stopTimer() {
     if (state.quiz.timerHandle) {
       clearInterval(state.quiz.timerHandle);
@@ -270,14 +299,16 @@
 
   function startNewQuiz() {
     stopTimer();
+    const chapterVal = document.getElementById("mcqChapterFilter").value;
     const mode = document.getElementById("mcqModeSelect").value;
     const countVal = document.getElementById("mcqCountSelect").value;
     const vviOnly = document.getElementById("mcqVviOnly").checked;
 
     let pool = DATA.mcqs.filter((q) => {
       const subOk = state.selectedSubject === "all" || q.subject === state.selectedSubject;
+      const chapOk = chapterVal === "all" || q.chapter === chapterVal;
       const vviOk = !vviOnly || q.vvi;
-      return subOk && vviOk;
+      return subOk && chapOk && vviOk;
     });
 
     pool = shuffleArray(pool);
@@ -839,6 +870,7 @@
     });
 
     // Quiz controls
+    document.getElementById("mcqChapterFilter").addEventListener("change", startNewQuiz);
     document.getElementById("mcqModeSelect").addEventListener("change", startNewQuiz);
     document.getElementById("mcqCountSelect").addEventListener("change", startNewQuiz);
     document.getElementById("mcqVviOnly").addEventListener("change", startNewQuiz);
