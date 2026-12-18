@@ -145,23 +145,31 @@
       <div class="card mode-bar">
         <div class="mode-controls">
           <div>
-            <label for="mcqModeSelect">अभ्यास मोड:</label>
-            <select id="mcqModeSelect">
-              <option value="practice">अभ्यास मोड (तुरंत उत्तर व व्याख्या)</option>
-              <option value="exam">मॉक टेस्ट मोड (टाइमर के साथ, अंत में परिणाम)</option>
+            <label for="mcqChapterFilter">अध्याय:</label>
+            <select id="mcqChapterFilter">
+              <option value="all">सभी अध्याय</option>
             </select>
           </div>
           <div>
-            <label for="mcqCountSelect">प्रश्नों की संख्या:</label>
+            <label for="mcqModeSelect">मोड:</label>
+            <select id="mcqModeSelect">
+              <option value="practice">अभ्यास मोड (तुरंत उत्तर व व्याख्या)</option>
+              <option value="exam">मॉक टेस्ट मोड (टाइमर के साथ)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mcqCountSelect">प्रश्न संख्या:</label>
             <select id="mcqCountSelect">
               <option value="all">सभी उपलब्ध प्रश्न</option>
               <option value="10">10 प्रश्न (क्विक टेस्ट)</option>
               <option value="20">20 प्रश्न (मिनी टेस्ट)</option>
+              <option value="50">50 प्रश्न (बोर्ड पैटर्न)</option>
+              <option value="100">100 प्रश्न (फुल सेट)</option>
             </select>
           </div>
           <label class="checkbox-inline">
             <input type="checkbox" id="mcqVviOnly" />
-            <span>केवल VVI प्रश्न</span>
+            <span>केवल VVI</span>
           </label>
         </div>
         <div class="quiz-live-bar">
@@ -169,6 +177,7 @@
           <span class="badge badge-success" id="quizScoreBadge">सही: 0</span>
           <span class="badge badge-warn hidden" id="quizTimerBadge">⏱️ 00:00</span>
           <button id="restartQuizBtn" class="btn btn-outline btn-sm">🔄 नया टेस्ट</button>
+          <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
         </div>
       </div>
 
@@ -204,6 +213,7 @@
         <div class="filter-stats">
           <span class="badge badge-info" id="pyqCountBadge">0 प्रश्न</span>
           <button id="expandAllPyqBtn" class="btn btn-outline btn-sm">सभी उत्तर दिखाएं / छिपाएं</button>
+          <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
         </div>
       </div>
 
@@ -232,6 +242,7 @@
         <div class="filter-stats">
           <span class="badge badge-info" id="notesCountBadge">0 अध्याय</span>
           <button id="printNotesBtn" class="btn btn-primary btn-sm">🖨️ नोट्स प्रिंट / PDF सेव करें</button>
+          <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
         </div>
       </div>
 
@@ -247,13 +258,18 @@
           <h2 style="margin:0; font-size:1.15rem;">⭐ सहेजे गए महत्वपूर्ण प्रश्न व नोट्स</h2>
           <p class="muted" style="margin:0.2rem 0 0;">परीक्षा से ठीक पहले रिवीजन के लिए बुकमार्क किए गए आइटम।</p>
         </div>
-        <button id="clearBookmarksBtn" class="btn btn-outline btn-sm">सभी हटाएं</button>
+        <div class="filter-stats">
+          <button id="clearBookmarksBtn" class="btn btn-outline btn-sm">सभी हटाएं</button>
+          <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
+        </div>
       </div>
       <div id="bookmarksList" class="bookmarks-list">
         <!-- Populated dynamically -->
       </div>
     </section>
   </main>
+
+  <button id="floatingHomeBtn" class="floating-home-btn hidden no-print" data-jump="home" title="होम पेज पर जाएं">🏠 होम</button>
 
   <footer class="footer no-print">
     <div class="container footer-inner">
