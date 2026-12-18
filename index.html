@@ -215,11 +215,24 @@
     <!-- TAB 4: SHORT NOTES & FORMULAS -->
     <section id="tab-notes" class="tab-panel">
       <div class="card filter-bar no-print">
-        <div>
-          <h2 style="margin:0; font-size:1.15rem;">📖 परीक्षा उपयोगी संक्षिप्त नोट्स व सूत्र</h2>
-          <p class="muted" style="margin:0.2rem 0 0;">तेज़ रिवीजन के लिए अध्यायवार मुख्य बिंदु — आप इन्हें प्रिंट या PDF के रूप में सेव भी कर सकते हैं।</p>
+        <div class="mode-controls">
+          <div>
+            <label for="notesUnitFilter">भाग / इकाई:</label>
+            <select id="notesUnitFilter">
+              <option value="all">सभी भाग</option>
+            </select>
+          </div>
+          <div>
+            <label for="notesChapterFilter">अध्याय चुनें:</label>
+            <select id="notesChapterFilter">
+              <option value="all">सभी अध्याय</option>
+            </select>
+          </div>
         </div>
-        <button id="printNotesBtn" class="btn btn-primary btn-sm">🖨️ नोट्स प्रिंट / PDF सेव करें</button>
+        <div class="filter-stats">
+          <span class="badge badge-info" id="notesCountBadge">0 अध्याय</span>
+          <button id="printNotesBtn" class="btn btn-primary btn-sm">🖨️ नोट्स प्रिंट / PDF सेव करें</button>
+        </div>
       </div>
 
       <div id="notesGrid" class="notes-grid">
