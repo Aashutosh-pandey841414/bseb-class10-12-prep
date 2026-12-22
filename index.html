@@ -25,6 +25,7 @@
       <nav class="nav-links" id="navLinks" aria-label="मुख्य नेविगेशन">
         <button class="nav-btn active" data-tab="home">🏠 होम</button>
         <button class="nav-btn" data-tab="mcq">📝 MCQ अभ्यास</button>
+        <button class="nav-btn" data-tab="model">📄 मॉडल पेपर 2027</button>
         <button class="nav-btn" data-tab="pyq">📚 PYQ बैंक</button>
         <button class="nav-btn" data-tab="notes">📖 शॉर्ट नोट्स</button>
         <button class="nav-btn" data-tab="bookmarks">⭐ सहेजे गए (<span id="bookmarkCount">0</span>)</button>
@@ -75,9 +76,9 @@
             <strong>पिछले वर्षों के हल प्रश्न-पत्र (PYQ)</strong> और <strong>परीक्षा-उपयोगी शॉर्ट नोट्स</strong> एक ही जगह।
           </p>
           <div class="hero-cta">
-            <button class="btn btn-primary" data-jump="mcq">📝 अभी MCQ टेस्ट शुरू करें</button>
-            <button class="btn btn-secondary" data-jump="notes">📖 शॉर्ट नोट्स पढ़ें</button>
-            <button class="btn btn-outline" data-jump="pyq">📚 PYQ देखें</button>
+            <button class="btn btn-primary" data-jump="model">📄 मॉडल पेपर 2027 (OMR)</button>
+            <button class="btn btn-secondary" data-jump="mcq">📝 अध्यायवार MCQ</button>
+            <button class="btn btn-outline" data-jump="notes">📖 शॉर्ट नोट्स</button>
           </div>
         </div>
         <div class="hero-stats-box">
@@ -103,6 +104,10 @@
           <div class="exam-date-row">
             <label for="examDateInput">परीक्षा तिथि सेट करें:</label>
             <input type="date" id="examDateInput" />
+          </div>
+          <div class="exam-date-row">
+            <label for="studentNameInput">आपका नाम (Result Card हेतु):</label>
+            <input type="text" id="studentNameInput" placeholder="अपना नाम लिखें..." maxlength="40" />
           </div>
         </div>
       </div>
@@ -291,6 +296,77 @@
       </div>
       <div id="bookmarksList" class="bookmarks-list">
         <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 6: BSEB OFFICIAL MODEL PAPER 2027 (OMR SIMULATOR) -->
+    <section id="tab-model" class="tab-panel">
+      <div id="modelPaperIntro">
+        <div class="card" style="border-left: 5px solid var(--primary);">
+          <div class="panel-header" style="flex-wrap:wrap;">
+            <div>
+              <span class="badge badge-warn">🆕 बिहार बोर्ड मैट्रिक परीक्षा 2027 पैटर्न</span>
+              <h2 style="margin:6px 0 4px; font-size:1.25rem;">📄 BSEB कक्षा 10 मॉडल पेपर 2027 &amp; OMR प्रैक्टिस</h2>
+              <p class="muted" style="margin:0;">
+                बोर्ड के ताज़ा 2027 पैटर्न (100 में से कोई 50 / 80 में से कोई 40 वस्तुनिष्ठ + खंड-ब सब्जेक्टिव) के अनुसार असली OMR शीट जैसा अभ्यास करें।
+              </p>
+            </div>
+            <div class="filter-stats">
+              <a href="https://biharboardonline.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none;">🌐 आधिकारिक PDF (biharboardonline.com)</a>
+              <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
+            </div>
+          </div>
+          <ul class="pattern-list" style="margin-top:8px;">
+            <li><strong>गणित, हिंदी, संस्कृत, अंग्रेजी (100 अंक):</strong> खंड-अ में <strong>100</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>50</strong> हल करें) + खंड-ब (लघु व दीर्घ उत्तरीय)।</li>
+            <li><strong>विज्ञान, सामाजिक विज्ञान (80 अंक थ्योरी + 20 प्रैक्टिकल):</strong> खंड-अ में <strong>80</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>40</strong> हल करें) + खंड-ब (सब्जेक्टिव)।</li>
+            <li><strong>OMR नियम:</strong> सीमा (50 या 40) पूरी होने पर आप किसी पुराने प्रश्न का उत्तर <em>Clear</em> करके दूसरा प्रश्न चुन सकते हैं।</li>
+          </ul>
+        </div>
+
+        <div id="modelPaperSubjects" class="subjects-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Active OMR Workspace -->
+      <div id="omrWorkspace" class="hidden">
+        <div class="card mode-bar">
+          <div class="mode-controls">
+            <button id="backToModelListBtn" class="btn btn-outline btn-sm">⬅️ सभी मॉडल पेपर</button>
+            <strong id="omrPaperTitle" style="font-size:1rem;">मॉडल पेपर</strong>
+            <div class="omr-section-switch">
+              <button id="omrShowSecABtn" class="btn btn-primary btn-sm">खंड-अ (OMR वस्तुनिष्ठ)</button>
+              <button id="omrShowSecBBtn" class="btn btn-outline btn-sm">खंड-ब (सब्जेक्टिव 2 व 5 अंक)</button>
+            </div>
+          </div>
+          <div class="quiz-live-bar">
+            <span class="badge badge-info" id="omrQuotaBadge">चयनित: 0 / 50</span>
+            <span class="badge badge-warn" id="omrTimerBadge">⏱️ 60:00</span>
+            <button id="omrSubmitBtn" class="btn btn-secondary btn-sm">📤 OMR सबमिट करें</button>
+            <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
+          </div>
+        </div>
+
+        <div id="omrSecAWrap" class="omr-layout">
+          <div id="omrQuestionArea"></div>
+          <aside class="card omr-sheet-card">
+            <div class="panel-header">
+              <h3 style="font-size:1rem;">🟣 OMR शीट नेविगेटर</h3>
+              <span class="muted" id="omrSheetLegend" style="font-size:0.8rem;">हरा = हल किया</span>
+            </div>
+            <div id="omrBubbleGrid" class="omr-grid"></div>
+          </aside>
+        </div>
+
+        <div id="omrSecBWrap" class="hidden">
+          <div class="card">
+            <h3 style="margin-top:0;">✍️ खंड-ब: मॉडल पेपर लघु एवं दीर्घ उत्तरीय प्रश्न (आदर्श उत्तर सहित)</h3>
+            <p class="muted" style="margin-bottom:0;">निम्नलिखित VVI सब्जेक्टिव प्रश्नों का लिखित अभ्यास करें और "आदर्श उत्तर देखें" पर क्लिक करके मिलान करें।</p>
+          </div>
+          <div id="omrSubjectiveList" class="pyq-list"></div>
+        </div>
+
+        <div id="omrSummaryArea" class="card hidden"></div>
       </div>
     </section>
   </main>
