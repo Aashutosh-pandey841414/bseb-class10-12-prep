@@ -317,7 +317,8 @@
               </p>
             </div>
             <div class="filter-stats">
-              <a href="https://biharboardonline.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none;">🌐 आधिकारिक PDF (biharboardonline.com)</a>
+              <button id="openOfficialPdfViewerBtn" class="btn btn-secondary btn-sm">📥 आधिकारिक PDF व्यूअर</button>
+              <a id="modelPaperOfficialLink" href="https://biharboardonline.com/modelpapermatric.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none;">🌐 BSEB पोर्टल (biharboardonline.com)</a>
               <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
             </div>
           </div>
@@ -326,6 +327,29 @@
             <li><strong>विज्ञान, सामाजिक विज्ञान (80 अंक थ्योरी + 20 प्रैक्टिकल):</strong> खंड-अ में <strong>80</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>40</strong> हल करें) + खंड-ब (सब्जेक्टिव)।</li>
             <li><strong>OMR नियम:</strong> सीमा (50 या 40) पूरी होने पर आप किसी पुराने प्रश्न का उत्तर <em>Clear</em> करके दूसरा प्रश्न चुन सकते हैं।</li>
           </ul>
+          <div class="official-pdf-strip" id="officialPdfQuickStrip">
+            <!-- Populated dynamically with official 2027 subject PDFs -->
+          </div>
+        </div>
+
+        <div id="officialPdfViewerCard" class="card pdf-viewer-card hidden">
+          <div class="pdf-viewer-toolbar">
+            <div class="pdf-viewer-title-group">
+              <strong id="pdfViewerHeading">📄 आधिकारिक BSEB मॉडल पेपर 2027 PDF</strong>
+              <select id="officialPdfSubjectSelect" aria-label="PDF विषय चुनें"></select>
+            </div>
+            <div class="filter-stats">
+              <button id="pdfViewerModeBtn" class="btn btn-outline btn-sm" title="यदि मोबाइल में PDF न दिखे तो इसे दबाएं">📱 मोबाइल व्यूअर</button>
+              <a id="officialPdfDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;">↗️ नई टैब / डाउनलोड</a>
+              <button id="closePdfViewerBtn" class="btn btn-outline btn-sm">✕ बंद करें</button>
+            </div>
+          </div>
+          <div class="pdf-frame-wrap">
+            <iframe id="officialPdfFrame" class="pdf-iframe" title="BSEB Official Model Paper 2027 PDF"></iframe>
+          </div>
+          <p class="muted" style="margin:8px 0 0; font-size:0.84rem;">
+            स्रोत: आधिकारिक बिहार विद्यालय परीक्षा समिति (biharboardonline.com) • यदि स्क्रीन पर PDF लोड न हो तो ऊपर <strong>📱 मोबाइल व्यूअर</strong> या <strong>↗️ नई टैब / डाउनलोड</strong> पर क्लिक करें।
+          </p>
         </div>
 
         <div id="modelPaperSubjects" class="subjects-grid">
@@ -339,6 +363,7 @@
           <div class="mode-controls">
             <button id="backToModelListBtn" class="btn btn-outline btn-sm">⬅️ सभी मॉडल पेपर</button>
             <strong id="omrPaperTitle" style="font-size:1rem;">मॉडल पेपर</strong>
+            <a id="omrOfficialPdfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="text-decoration:none;">📄 आधिकारिक PDF</a>
             <div class="omr-section-switch">
               <button id="omrShowSecABtn" class="btn btn-primary btn-sm">खंड-अ (OMR वस्तुनिष्ठ)</button>
               <button id="omrShowSecBBtn" class="btn btn-outline btn-sm">खंड-ब (सब्जेक्टिव 2 व 5 अंक)</button>
