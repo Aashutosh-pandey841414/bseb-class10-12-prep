@@ -908,6 +908,133 @@ body {
   gap: 8px;
 }
 
+/* Subject Progress Bar */
+.progress-wrap {
+  margin-top: 8px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, var(--primary));
+  transition: width 0.3s ease;
+}
+
+/* OMR Model Paper Simulator */
+.omr-section-switch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.omr-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.omr-sheet-card {
+  position: sticky;
+  top: 82px;
+}
+
+.omr-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.omr-bubble {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s ease;
+}
+
+.omr-bubble:hover {
+  border-color: var(--primary);
+}
+
+.omr-bubble.current {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.omr-bubble.answered {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* Shareable Result Card */
+.result-card-box {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 22px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 20px;
+  box-shadow: var(--shadow);
+}
+
+.result-card-box h2 {
+  margin: 6px 0;
+  font-size: 1.35rem;
+}
+
+.result-score-big {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 8px 0;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .omr-layout {
+    grid-template-columns: 1fr;
+  }
+  .omr-sheet-card {
+    position: static;
+  }
+}
+
 /* Floating Home Button */
 .floating-home-btn {
   position: fixed;
