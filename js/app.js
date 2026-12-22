@@ -1,5 +1,5 @@
 (function () {
-  const DATA = window.BSEB_DATA;
+  let DATA = window.BSEB_CLASSES["10"];
 
   const STORAGE_KEYS = {
     theme: "bseb10_theme",
@@ -7,16 +7,29 @@
     bookmarks: "bseb10_bookmarks",
     checklist: "bseb10_checklist",
     examDate: "bseb10_exam_date",
-    studentName: "bseb10_student_name"
+    studentName: "bseb10_student_name",
+    activeClass: "bseb_active_class"
   };
 
   const MODEL_PAPER_SPECS = {
+    // Class 10
     math: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
     science: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 प्रैक्टिकल" },
     sst: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 आंतरिक" },
     hindi: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + गद्यांश/निबंध/पत्र" },
     sanskrit: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + अनुच्छेद/पत्र/अनुवाद" },
-    english: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Passage/Essay/Letter" }
+    english: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Passage/Essay/Letter" },
+    // Class 12
+    "c12-physics": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
+    "c12-chemistry": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
+    "c12-biology": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
+    "c12-math": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
+    "c12-history": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
+    "c12-geography": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
+    "c12-polsci": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
+    "c12-economics": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
+    "c12-hindi": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + निबंध/पत्र/प्रसंग" },
+    "c12-english": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Essay/Letter/Precis" }
   };
 
   const DEFAULT_CHECKLIST = [
@@ -173,6 +186,7 @@
 
   // App State
   const state = {
+    activeClass: localStorage.getItem(STORAGE_KEYS.activeClass) === "12" ? "12" : "10",
     activeTab: "home",
     selectedSubject: "all",
     stats: loadJSON(STORAGE_KEYS.stats, { attemptedIds: {}, correctCount: 0, totalAnswered: 0 }),
@@ -230,7 +244,11 @@
   }
 
   function getSubjectObj(id) {
-    return DATA.subjects.find((s) => s.id === id) || { name: id, icon: "📘", color: "#1d4ed8" };
+    const allSubs = [
+      ...window.BSEB_CLASSES["10"].subjects,
+      ...window.BSEB_CLASSES["12"].subjects
+    ];
+    return allSubs.find((s) => s.id === id) || { name: id, icon: "📘", color: "#1d4ed8" };
   }
 
   function shuffleArray(arr) {
@@ -253,21 +271,91 @@
     initTheme();
     initExamDate();
     initStudentName();
-    renderSubjectPills();
-    renderHomeSubjects();
     renderChecklist();
-    initPyqYearDropdown();
     bindEvents();
-    updateDashboardStats();
     updateBookmarkBadge();
+    setActiveClass(state.activeClass, true);
+    renderBookmarks();
+  }
+
+  function setActiveClass(classKey, isInit) {
+    state.activeClass = classKey === "12" ? "12" : "10";
+    DATA = window.BSEB_CLASSES[state.activeClass];
+    window.BSEB_DATA = DATA;
+    localStorage.setItem(STORAGE_KEYS.activeClass, state.activeClass);
+
+    state.selectedSubject = "all";
+    stopTimer();
+    stopOmrTimer();
+
+    document.querySelectorAll(".class-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.class === state.activeClass);
+    });
+
+    updateClassCopy();
+    renderSubjectPills();
+    updateDashboardStats();
+    initPyqYearDropdown();
     refreshMcqChapterDropdown();
     renderMcqChapterDirectory();
     showMcqDirectory();
     renderModelPaperSubjects();
+    showModelPaperList();
     renderPyqs();
     refreshNoteFilters();
     renderNotes();
-    renderBookmarks();
+
+    if (!isInit) {
+      document.getElementById("searchResultsPanel").classList.add("hidden");
+      document.getElementById("globalSearch").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function updateClassCopy() {
+    const is12 = state.activeClass === "12";
+    document.getElementById("brandTitle").textContent = is12 ? "इंटर तैयारी 12वीं" : "मैट्रिक तैयारी 10वीं";
+    document.getElementById("heroTitle").textContent = is12
+      ? "बिहार बोर्ड कक्षा 12 इंटरमीडिएट परीक्षा की स्मार्ट तैयारी"
+      : "बिहार बोर्ड कक्षा 10 मैट्रिक परीक्षा की स्मार्ट तैयारी";
+    document.getElementById("heroDesc").innerHTML = is12
+      ? "Science व Arts के सभी 10 विषयों (Physics, Chemistry, Biology, Maths, History, Geography, Pol. Science, Economics, Hindi &amp; English) के <strong>अध्यायवार MCQ</strong>, <strong>मॉडल पेपर 2027 (OMR)</strong>, <strong>PYQ</strong> और <strong>शॉर्ट नोट्स</strong>।"
+      : "कम समय में सटीक रिवीजन के लिए सभी 6 विषयों के <strong>VVI वस्तुनिष्ठ प्रश्न (MCQ)</strong>, <strong>पिछले वर्षों के हल प्रश्न-पत्र (PYQ)</strong> और <strong>परीक्षा-उपयोगी शॉर्ट नोट्स</strong> एक ही जगह।";
+    document.getElementById("heroSwitchClassBtn").textContent = is12
+      ? "🎓 कक्षा 10 (Matric) पर जाएं"
+      : "🎓 कक्षा 12 (Inter) पर जाएं";
+    document.getElementById("homeSubjectsHeading").textContent = is12
+      ? "📚 सभी विषय (BSEB Class 12 — Science & Arts)"
+      : "📚 सभी विषय (All BSEB Class 10 Subjects)";
+    document.getElementById("homePatternList").innerHTML = is12
+      ? `<li><strong>70 अंक वाले विषय (भौतिकी, रसायन, जीव विज्ञान, भूगोल):</strong> 70 में से कोई <strong>35 वस्तुनिष्ठ</strong> (1 अंक) + 35 अंक सब्जेक्टिव + 30 अंक प्रैक्टिकल।</li>
+         <li><strong>100 अंक वाले विषय (गणित, इतिहास, राजनीति, अर्थशास्त्र, हिंदी, अंग्रेजी):</strong> 100 में से कोई <strong>50 वस्तुनिष्ठ</strong> + 50 अंक सब्जेक्टिव।</li>
+         <li><strong>लघु (2 अंक) व दीर्घ उत्तरीय (5 अंक):</strong> सूत्र, रासायनिक समीकरण, आरेख और बिंदुवार उत्तर लिखने से पूरे अंक मिलते हैं।</li>
+         <li><strong>सफलता का मंत्र:</strong> शॉर्ट नोट्स से अध्याय दोहराएं → अध्यायवार MCQ करें → अंत में OMR मॉडल पेपर 2027 हल करें।</li>`
+      : `<li><strong>50% वस्तुनिष्ठ (Objective):</strong> गणित, हिंदी, संस्कृत, अंग्रेजी में 100 में से कोई <strong>50 प्रश्न</strong> (1 अंक प्रत्येक) करने होते हैं।</li>
+         <li><strong>विज्ञान व सामाजिक विज्ञान:</strong> 80 वस्तुनिष्ठ प्रश्नों में से कोई <strong>40 प्रश्न</strong> करने होते हैं (20 अंक प्रैक्टिकल/आंतरिक मूल्यांकन के)।</li>
+         <li><strong>लघु उत्तरीय (2 अंक) व दीर्घ उत्तरीय (5 अंक):</strong> साफ-सुथरी लिखावट, बिंदुवार उत्तर और आवश्यक चित्र/सूत्र लिखने से पूरे अंक मिलते हैं।</li>
+         <li><strong>सफलता का मंत्र:</strong> पहले शॉर्ट नोट्स से अध्याय दोहराएं → फिर PYQ से पूछे गए पैटर्न समझें → अंत में टाइमर के साथ MCQ मॉक टेस्ट दें।</li>`;
+    document.getElementById("modelPaperBadge").textContent = is12
+      ? "🆕 बिहार बोर्ड इंटर परीक्षा 2027 पैटर्न"
+      : "🆕 बिहार बोर्ड मैट्रिक परीक्षा 2027 पैटर्न";
+    document.getElementById("modelPaperTitle").textContent = is12
+      ? "📄 BSEB कक्षा 12 मॉडल पेपर 2027 & OMR प्रैक्टिस"
+      : "📄 BSEB कक्षा 10 मॉडल पेपर 2027 & OMR प्रैक्टिस";
+    document.getElementById("modelPaperDesc").textContent = is12
+      ? "इंटर परीक्षा 2027 के पैटर्न (70 में से 35 / 100 में से 50 वस्तुनिष्ठ + खंड-ब सब्जेक्टिव) के अनुसार असली OMR शीट जैसा अभ्यास करें।"
+      : "बोर्ड के ताज़ा 2027 पैटर्न (100 में से कोई 50 / 80 में से कोई 40 वस्तुनिष्ठ + खंड-ब सब्जेक्टिव) के अनुसार असली OMR शीट जैसा अभ्यास करें।";
+    document.getElementById("modelPaperRules").innerHTML = is12
+      ? `<li><strong>100 अंक विषय (गणित, इतिहास, राजनीति विज्ञान, अर्थशास्त्र, हिंदी, अंग्रेजी):</strong> खंड-अ में <strong>100</strong> वस्तुनिष्ठ (कोई <strong>50</strong> हल करें) + खंड-ब सब्जेक्टिव।</li>
+         <li><strong>70 अंक विषय (भौतिकी, रसायन, जीव विज्ञान, भूगोल):</strong> खंड-अ में <strong>70</strong> वस्तुनिष्ठ (कोई <strong>35</strong> हल करें) + खंड-ब + 30 प्रैक्टिकल।</li>
+         <li><strong>OMR नियम:</strong> सीमा (35 या 50) पूरी होने पर आप किसी पुराने प्रश्न का उत्तर <em>Clear</em> करके दूसरा प्रश्न चुन सकते हैं।</li>`
+      : `<li><strong>गणित, हिंदी, संस्कृत, अंग्रेजी (100 अंक):</strong> खंड-अ में <strong>100</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>50</strong> हल करें) + खंड-ब (लघु व दीर्घ उत्तरीय)।</li>
+         <li><strong>विज्ञान, सामाजिक विज्ञान (80 अंक थ्योरी + 20 प्रैक्टिकल):</strong> खंड-अ में <strong>80</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>40</strong> हल करें) + खंड-ब (सब्जेक्टिव)।</li>
+         <li><strong>OMR नियम:</strong> सीमा (50 या 40) पूरी होने पर आप किसी पुराने प्रश्न का उत्तर <em>Clear</em> करके दूसरा प्रश्न चुन सकते हैं।</li>`;
+    document.getElementById("globalSearch").placeholder = is12
+      ? "कक्षा 12 विषय, अध्याय, सूत्र या प्रश्न खोजें (जैसे: गॉस प्रमेय, आव्यूह, हड़प्पा, दिगंत)..."
+      : "विषय, अध्याय, सूत्र, प्रश्न या कीवर्ड खोजें (जैसे: ओम का नियम, त्रिकोणमिति, असहयोग)...";
   }
 
   // Theme
@@ -912,8 +1000,9 @@
     const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
     const student = getStudentName();
     const divLabel = getDivisionLabel(pct);
+    const classTag = `BSEB ${state.activeClass}वीं`;
     const shareText = [
-      `🏆 BSEB कक्षा 10 — स्कोरकार्ड`,
+      `🏆 ${classTag} — स्कोरकार्ड`,
       `👤 छात्र: ${student}`,
       `📘 परीक्षा: ${title}`,
       `✅ अंक: ${score} / ${maxScore} (${pct}%)`,
@@ -927,7 +1016,7 @@
     const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     return `
       <div class="result-card-box">
-        <span class="badge badge-warn">🎓 BSEB 10वीं परिणाम कार्ड</span>
+        <span class="badge badge-warn">🎓 ${classTag} परिणाम कार्ड</span>
         <h2>${escapeHTML(title)}</h2>
         <p class="muted" style="margin:2px 0;">छात्र: <strong>${escapeHTML(student)}</strong></p>
         <div class="result-score-big">${score} / ${maxScore} (${pct}%)</div>
@@ -1215,6 +1304,7 @@
   function initPyqYearDropdown() {
     const years = Array.from(new Set(DATA.pyqs.map((p) => p.year))).sort((a, b) => b - a);
     const select = document.getElementById("pyqYearFilter");
+    select.innerHTML = `<option value="all">सभी वर्ष (2018 - 2025)</option>`;
     years.forEach((yr) => {
       const opt = document.createElement("option");
       opt.value = String(yr);
@@ -1360,9 +1450,13 @@
       return;
     }
 
+    const allMcqs = [...window.BSEB_CLASSES["10"].mcqs, ...window.BSEB_CLASSES["12"].mcqs];
+    const allPyqs = [...window.BSEB_CLASSES["10"].pyqs, ...window.BSEB_CLASSES["12"].pyqs];
+    const allNotes = [...window.BSEB_CLASSES["10"].notes, ...window.BSEB_CLASSES["12"].notes];
+
     const cards = [];
     state.bookmarks.forEach((id) => {
-      const mcq = DATA.mcqs.find((m) => m.id === id);
+      const mcq = allMcqs.find((m) => m.id === id);
       if (mcq) {
         const sub = getSubjectObj(mcq.subject);
         cards.push(`
@@ -1383,7 +1477,7 @@
         return;
       }
 
-      const pyq = DATA.pyqs.find((p) => p.id === id);
+      const pyq = allPyqs.find((p) => p.id === id);
       if (pyq) {
         const sub = getSubjectObj(pyq.subject);
         cards.push(`
@@ -1400,7 +1494,7 @@
         return;
       }
 
-      const note = DATA.notes.find((n) => n.id === id);
+      const note = allNotes.find((n) => n.id === id);
       if (note) {
         const sub = getSubjectObj(note.subject);
         cards.push(`
@@ -1507,6 +1601,17 @@
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem(STORAGE_KEYS.theme, next);
       updateThemeIcon(next);
+    });
+
+    // Class 10 / 12 Switcher
+    document.getElementById("classSwitcher").addEventListener("click", (e) => {
+      const btn = e.target.closest(".class-btn");
+      if (btn && btn.dataset.class !== state.activeClass) {
+        setActiveClass(btn.dataset.class);
+      }
+    });
+    document.getElementById("heroSwitchClassBtn").addEventListener("click", () => {
+      setActiveClass(state.activeClass === "10" ? "12" : "10");
     });
 
     // Hero jump buttons
