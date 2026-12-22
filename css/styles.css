@@ -1103,6 +1103,79 @@ body {
   }
 }
 
+/* Home Prominent Class 10 & 12 Selector Banner */
+.class-banner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  border-left: 5px solid var(--primary);
+  padding: 14px 18px;
+}
+
+.class-banner-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-class-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.home-class-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  min-width: 210px;
+}
+
+.home-class-btn:hover {
+  border-color: var(--primary);
+}
+
+.home-class-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.25);
+}
+
+.hcb-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.hcb-sub {
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+@media (max-width: 720px) {
+  .home-class-btns {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .home-class-btn {
+    flex: 1 1 100%;
+  }
+}
+
 /* Shareable Result Card */
 .result-card-box {
   background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
