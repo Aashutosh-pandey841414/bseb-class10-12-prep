@@ -490,8 +490,7 @@
         ? "https://biharboardonline.com/modelpaperinter.html"
         : "https://biharboardonline.com/modelpapermatric.html";
     }
-    const viewerCard = document.getElementById("officialPdfViewerCard");
-    if (viewerCard) viewerCard.classList.add("hidden");
+    closeOfficialPdfViewer();
   }
 
   // Theme
@@ -1216,7 +1215,17 @@
     const card = document.getElementById("officialPdfViewerCard");
     const frame = document.getElementById("officialPdfFrame");
     if (card) card.classList.add("hidden");
-    if (frame) frame.src = "about:blank";
+    if (frame) {
+      frame.src = "about:blank";
+      const wrap = frame.parentElement;
+      if (wrap) {
+        const fresh = document.createElement("iframe");
+        fresh.id = "officialPdfFrame";
+        fresh.className = "pdf-iframe";
+        fresh.title = "BSEB Official Model Paper 2027 PDF";
+        wrap.replaceChild(fresh, frame);
+      }
+    }
   }
 
   function renderModelPaperSubjects() {
