@@ -12,24 +12,152 @@
   };
 
   const MODEL_PAPER_SPECS = {
-    // Class 10
-    math: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
-    science: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 प्रैक्टिकल" },
-    sst: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 आंतरिक" },
-    hindi: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + गद्यांश/निबंध/पत्र" },
-    sanskrit: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + अनुच्छेद/पत्र/अनुवाद" },
-    english: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Passage/Essay/Letter" },
-    // Class 12
-    "c12-physics": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
-    "c12-chemistry": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
-    "c12-biology": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
-    "c12-math": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
-    "c12-history": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
-    "c12-geography": { totalQ: 70, maxAttempt: 35, theoryMarks: 70, durationMin: 45, note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल" },
-    "c12-polsci": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
-    "c12-economics": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
-    "c12-hindi": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + निबंध/पत्र/प्रसंग" },
-    "c12-english": { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Essay/Letter/Precis" }
+    // Class 10 (Official BSEB Matric Model Paper 2027)
+    math: {
+      code: "110",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/110_Mathematics.pdf"
+    },
+    science: {
+      code: "112",
+      totalQ: 80,
+      maxAttempt: 40,
+      theoryMarks: 80,
+      durationMin: 50,
+      note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 प्रैक्टिकल",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/112_Science.pdf"
+    },
+    sst: {
+      code: "111",
+      totalQ: 80,
+      maxAttempt: 40,
+      theoryMarks: 80,
+      durationMin: 50,
+      note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 आंतरिक",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/111_Social%20Science.pdf"
+    },
+    hindi: {
+      code: "101",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + गद्यांश/निबंध/पत्र",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/101_HINDI(MT).pdf"
+    },
+    sanskrit: {
+      code: "105",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + अनुच्छेद/पत्र/अनुवाद",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/105_Sanskrit(SIL).pdf"
+    },
+    english: {
+      code: "113",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Passage/Essay/Letter",
+      pdfUrl: "https://biharboardonline.com/files/MatricModelPaper/2027/113_English.pdf"
+    },
+    // Class 12 (Official BSEB Intermediate Model Paper 2027)
+    "c12-physics": {
+      code: "117",
+      totalQ: 70,
+      maxAttempt: 35,
+      theoryMarks: 70,
+      durationMin: 45,
+      note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/117_Physics.pdf"
+    },
+    "c12-chemistry": {
+      code: "118",
+      totalQ: 70,
+      maxAttempt: 35,
+      theoryMarks: 70,
+      durationMin: 45,
+      note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/118_Chemistry.pdf"
+    },
+    "c12-biology": {
+      code: "119",
+      totalQ: 70,
+      maxAttempt: 35,
+      theoryMarks: 70,
+      durationMin: 45,
+      note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/119_Biology.pdf"
+    },
+    "c12-math": {
+      code: "121/327",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/121_327_MATH.pdf"
+    },
+    "c12-history": {
+      code: "321",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/321_History.pdf"
+    },
+    "c12-geography": {
+      code: "323",
+      totalQ: 70,
+      maxAttempt: 35,
+      theoryMarks: 70,
+      durationMin: 45,
+      note: "70 वस्तुनिष्ठ (कोई 35 हल करें) + 30 प्रैक्टिकल",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/323_Geography.pdf"
+    },
+    "c12-polsci": {
+      code: "322",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/322_Political%20Science.pdf"
+    },
+    "c12-economics": {
+      code: "326",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/326_Economics.pdf"
+    },
+    "c12-hindi": {
+      code: "106/206",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + निबंध/पत्र/प्रसंग",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/106_Hindi_125_206_224.pdf"
+    },
+    "c12-english": {
+      code: "105/205",
+      totalQ: 100,
+      maxAttempt: 50,
+      theoryMarks: 100,
+      durationMin: 60,
+      note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Essay/Letter/Precis",
+      pdfUrl: "https://biharboardonline.com/files/InterModelPaper/2027/105_English_205_305.pdf"
+    }
   };
 
   const DEFAULT_CHECKLIST = [
@@ -356,6 +484,14 @@
     document.getElementById("globalSearch").placeholder = is12
       ? "कक्षा 12 विषय, अध्याय, सूत्र या प्रश्न खोजें (जैसे: गॉस प्रमेय, आव्यूह, हड़प्पा, दिगंत)..."
       : "विषय, अध्याय, सूत्र, प्रश्न या कीवर्ड खोजें (जैसे: ओम का नियम, त्रिकोणमिति, असहयोग)...";
+    const officialPortalLink = document.getElementById("modelPaperOfficialLink");
+    if (officialPortalLink) {
+      officialPortalLink.href = is12
+        ? "https://biharboardonline.com/modelpaperinter.html"
+        : "https://biharboardonline.com/modelpapermatric.html";
+    }
+    const viewerCard = document.getElementById("officialPdfViewerCard");
+    if (viewerCard) viewerCard.classList.add("hidden");
   }
 
   // Theme
@@ -1031,8 +1167,71 @@
     `;
   }
 
-  // ==================== MODEL PAPER 2027 (OMR SIMULATOR) ====================
+  // ==================== MODEL PAPER 2027 (OMR SIMULATOR & OFFICIAL PDF) ====================
+  const pdfViewerState = {
+    subjectId: null,
+    useGoogleDocs: false
+  };
+
+  function openOfficialPdfViewer(subjectId) {
+    const firstSub = DATA.subjects[0] ? DATA.subjects[0].id : "math";
+    const targetId = MODEL_PAPER_SPECS[subjectId] ? subjectId : firstSub;
+    const spec = MODEL_PAPER_SPECS[targetId];
+    const sub = getSubjectObj(targetId);
+    if (!spec || !spec.pdfUrl) return;
+
+    pdfViewerState.subjectId = targetId;
+
+    const select = document.getElementById("officialPdfSubjectSelect");
+    select.innerHTML = DATA.subjects
+      .map((s) => {
+        const sp = MODEL_PAPER_SPECS[s.id];
+        return `<option value="${s.id}">${escapeHTML(s.name)} (${sp.code || ""}) — 2027 PDF</option>`;
+      })
+      .join("");
+    select.value = targetId;
+
+    const heading = document.getElementById("pdfViewerHeading");
+    heading.textContent = `${sub.icon} ${sub.name} (कोड ${spec.code}) — आधिकारिक BSEB मॉडल पेपर 2027`;
+
+    const dlLink = document.getElementById("officialPdfDownloadLink");
+    dlLink.href = spec.pdfUrl;
+
+    const frame = document.getElementById("officialPdfFrame");
+    const modeBtn = document.getElementById("pdfViewerModeBtn");
+    if (pdfViewerState.useGoogleDocs) {
+      frame.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(spec.pdfUrl)}`;
+      modeBtn.textContent = "🖥️ डायरेक्ट PDF व्यूअर";
+    } else {
+      frame.src = `${spec.pdfUrl}#view=FitH`;
+      modeBtn.textContent = "📱 मोबाइल PDF व्यूअर";
+    }
+
+    const card = document.getElementById("officialPdfViewerCard");
+    card.classList.remove("hidden");
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function closeOfficialPdfViewer() {
+    const card = document.getElementById("officialPdfViewerCard");
+    const frame = document.getElementById("officialPdfFrame");
+    if (card) card.classList.add("hidden");
+    if (frame) frame.src = "about:blank";
+  }
+
   function renderModelPaperSubjects() {
+    const strip = document.getElementById("officialPdfQuickStrip");
+    if (strip) {
+      strip.innerHTML =
+        `<span class="official-pdf-strip-label">📄 आधिकारिक BSEB 2027 PDF देखें:</span>` +
+        DATA.subjects
+          .map((sub) => {
+            const spec = MODEL_PAPER_SPECS[sub.id];
+            return `<button class="btn btn-outline btn-sm" data-view-pdf="${sub.id}">${sub.icon} ${escapeHTML(sub.name)} (${spec.code})</button>`;
+          })
+          .join("");
+    }
+
     const grid = document.getElementById("modelPaperSubjects");
     grid.innerHTML = DATA.subjects
       .map((sub) => {
@@ -1044,16 +1243,20 @@
               <div class="subject-icon">${sub.icon}</div>
               <div>
                 <h3>${escapeHTML(sub.name)} मॉडल पेपर 2027</h3>
-                <small>${escapeHTML(spec.note)}</small>
+                <small>विषय कोड: ${escapeHTML(spec.code || "-")} • ${escapeHTML(spec.note)}</small>
               </div>
             </div>
             <div class="subject-counts" style="margin-top:12px;">
               <span>📝 ${spec.totalQ} में से ${spec.maxAttempt} OMR</span>
-              <span>⏱️ ${spec.durationMin} मिनट (खंड-अ)</span>
-              <span>🎯 ${spec.theoryMarks} अंक थ्योरी</span>
+              <span>⏱️ ${spec.durationMin} मिनट</span>
+              <span>🎯 ${spec.theoryMarks} अंक</span>
             </div>
           </div>
-          <button class="btn btn-primary btn-sm" data-start-omr="${sub.id}">🚀 2027 OMR पेपर शुरू करें</button>
+          <div class="model-card-actions">
+            <button class="btn btn-primary btn-sm" data-start-omr="${sub.id}">🚀 OMR प्रैक्टिस</button>
+            <button class="btn btn-secondary btn-sm" data-view-pdf="${sub.id}">📄 आधिकारिक PDF देखें</button>
+            <a class="btn btn-outline btn-sm" href="${spec.pdfUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" title="नई टैब में खोलें / डाउनलोड करें">⬇️ PDF</a>
+          </div>
         </article>`;
       })
       .join("");
@@ -1099,6 +1302,10 @@
     document.getElementById("omrShowSecABtn").className = "btn btn-primary btn-sm";
     document.getElementById("omrShowSecBBtn").className = "btn btn-outline btn-sm";
     document.getElementById("omrPaperTitle").textContent = `${sub.icon} ${sub.name} मॉडल पेपर 2027`;
+    const omrPdfLink = document.getElementById("omrOfficialPdfLink");
+    if (omrPdfLink && spec.pdfUrl) {
+      omrPdfLink.href = spec.pdfUrl;
+    }
 
     const timerBadge = document.getElementById("omrTimerBadge");
     timerBadge.textContent = `⏱️ ${formatTime(state.omr.timerSeconds)}`;
@@ -1731,10 +1938,36 @@
       }
     });
 
-    // Model Paper 2027 (OMR) Controls
+    // Model Paper 2027 (OMR & Official PDF Viewer) Controls
+    document.getElementById("openOfficialPdfViewerBtn").addEventListener("click", () => {
+      const preferred =
+        state.selectedSubject !== "all" && MODEL_PAPER_SPECS[state.selectedSubject]
+          ? state.selectedSubject
+          : state.activeClass === "10"
+          ? "math"
+          : "c12-physics";
+      openOfficialPdfViewer(preferred);
+    });
+    document.getElementById("officialPdfQuickStrip").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-view-pdf]");
+      if (btn) openOfficialPdfViewer(btn.dataset.viewPdf);
+    });
+    document.getElementById("officialPdfSubjectSelect").addEventListener("change", (e) => {
+      openOfficialPdfViewer(e.target.value);
+    });
+    document.getElementById("pdfViewerModeBtn").addEventListener("click", () => {
+      pdfViewerState.useGoogleDocs = !pdfViewerState.useGoogleDocs;
+      if (pdfViewerState.subjectId) openOfficialPdfViewer(pdfViewerState.subjectId);
+    });
+    document.getElementById("closePdfViewerBtn").addEventListener("click", closeOfficialPdfViewer);
     document.getElementById("modelPaperSubjects").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-start-omr]");
-      if (btn) startOmrPaper(btn.dataset.startOmr);
+      const omrBtn = e.target.closest("[data-start-omr]");
+      if (omrBtn) {
+        startOmrPaper(omrBtn.dataset.startOmr);
+        return;
+      }
+      const pdfBtn = e.target.closest("[data-view-pdf]");
+      if (pdfBtn) openOfficialPdfViewer(pdfBtn.dataset.viewPdf);
     });
     document.getElementById("backToModelListBtn").addEventListener("click", showModelPaperList);
     document.getElementById("omrSubmitBtn").addEventListener("click", submitOmrPaper);
