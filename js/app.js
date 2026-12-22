@@ -402,7 +402,10 @@
     renderChecklist();
     bindEvents();
     updateBookmarkBadge();
-    setActiveClass(state.activeClass, true);
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlClass = urlParams.get("class") || (window.location.hash.includes("class=12") ? "12" : "");
+    const initialClass = urlClass === "12" ? "12" : urlClass === "10" ? "10" : state.activeClass;
+    setActiveClass(initialClass, true);
     renderBookmarks();
   }
 
@@ -416,7 +419,7 @@
     stopTimer();
     stopOmrTimer();
 
-    document.querySelectorAll(".class-btn").forEach((btn) => {
+    document.querySelectorAll("[data-class]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.class === state.activeClass);
     });
 
@@ -443,7 +446,13 @@
 
   function updateClassCopy() {
     const is12 = state.activeClass === "12";
-    document.getElementById("brandTitle").textContent = is12 ? "इंटर तैयारी 12वीं" : "मैट्रिक तैयारी 10वीं";
+    document.getElementById("brandTitle").textContent = "बिहार बोर्ड 10वीं & 12वीं";
+    const subEl = document.getElementById("brandSubTitle");
+    if (subEl) {
+      subEl.textContent = is12
+        ? "इंटरमीडिएट (12वीं) सक्रिय • आशुतोष पांडेय"
+        : "मैट्रिक (10वीं) सक्रिय • आशुतोष पांडेय";
+    }
     document.getElementById("heroTitle").textContent = is12
       ? "बिहार बोर्ड कक्षा 12 इंटरमीडिएट परीक्षा की स्मार्ट तैयारी"
       : "बिहार बोर्ड कक्षा 10 मैट्रिक परीक्षा की स्मार्ट तैयारी";
@@ -1819,13 +1828,22 @@
       updateThemeIcon(next);
     });
 
-    // Class 10 / 12 Switcher
+    // Class 10 / 12 Switcher (Navbar + Home Banner + Hero button)
     document.getElementById("classSwitcher").addEventListener("click", (e) => {
-      const btn = e.target.closest(".class-btn");
+      const btn = e.target.closest("[data-class]");
       if (btn && btn.dataset.class !== state.activeClass) {
         setActiveClass(btn.dataset.class);
       }
     });
+    const homeClassBar = document.getElementById("homeClassSelectorBar");
+    if (homeClassBar) {
+      homeClassBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-class]");
+        if (btn && btn.dataset.class !== state.activeClass) {
+          setActiveClass(btn.dataset.class);
+        }
+      });
+    }
     document.getElementById("heroSwitchClassBtn").addEventListener("click", () => {
       setActiveClass(state.activeClass === "10" ? "12" : "10");
     });
