@@ -3130,6 +3130,60 @@
       marks: 5,
       question: "Write an application to your Headmaster requesting him to issue your Transfer Certificate (T.C.) or School Leaving Certificate.",
       answer: "To,\nThe Headmaster,\nGovt. High School, Patna.\nSubject: Application for issuing Transfer Certificate.\nSir,\nWith due respect, I beg to state that I am a student of Class X in your school. My father has been transferred to Muzaffarpur, and my whole family is shifting there next week. Therefore, I will not be able to continue my studies here.\nKindly issue me a Transfer Certificate at the earliest so that I can take admission in a new school. I have cleared all school dues.\nThanking you.\nYours obediently,\nName: ________, Class: X, Roll No: ____"
+    },
+    {
+      id: "hin-pyq-4",
+      subject: "hindi",
+      year: 2024,
+      type: "long",
+      marks: 5,
+      question: "'भारतमाता अपने ही घर में प्रवासिनी बनी हुई है' — कवि पंत जी ने ऐसा क्यों कहा है? सप्रसंग व्याख्या करें अथवा 'अनुशासन' / 'प्रदूषण' पर निबंध लिखें।",
+      answer: "व्याख्या: प्रस्तुत पंक्ति सुमित्रानंदन पंत द्वारा रचित कविता 'भारतमाता' से ली गई है। गुलामी के काल में भारतवासी अपने ही देश में परतंत्र थे, उनकी संस्कृति, भाषा और अधिकारों पर विदेशी शासन का कब्जा था। इसी दीन-हीन अवस्था को देखकर कवि ने भारतमाता को अपने ही घर में प्रवासिनी (परदेसी) कहा है।\n\n(निबंध टिप: प्रस्तावना, महत्व/कारण, लाभ-हानि, और उपसंहार इन 4 उप-शीर्षकों में लिखें ताकि पूरे अंक मिलें।)"
+    },
+    {
+      id: "hin-pyq-5",
+      subject: "hindi",
+      year: 2025,
+      type: "short",
+      marks: 2,
+      question: "बिरजू महाराज के जीवन में सबसे दुखद समय कब आया और उन्होंने अपनी कला से कैसे संघर्ष किया?",
+      answer: "जब बिरजू महाराज मात्र साढ़े नौ वर्ष के थे, तब उनके पिता (बाबूजी अच्चन महाराज) का लू लगने से देहांत हो गया। घर की आर्थिक स्थिति बिगड़ गई, यहाँ तक कि पिता के दशकर्म के लिए पैसे भी नहीं थे। उन्होंने ट्यूशन पढ़ाकर और कठिन रियाज़ करके अपनी कथक कला को जीवित रखा।"
+    },
+    {
+      id: "san-pyq-3",
+      subject: "sanskrit",
+      year: 2025,
+      type: "long",
+      marks: 5,
+      question: "'अस्माकं देशः' (हमारा देश) अथवा 'हिमालयः' पर 7 वाक्यों में संस्कृत अनुच्छेद लिखिए।",
+      answer: "अस्माकं देशः (7 वाक्य):\n1. अस्माकं देशस्य नाम भारतवर्षः अस्ति।\n2. अस्य उत्तरस्यां दिशि हिमालयः पर्वतः विराजते।\n3. दक्षिणस्यां दिशि हिन्दमहासागरः अस्य चरणौ प्रक्षालयति।\n4. अत्र गङ्गा, यमुना, गोदावरी प्रभृतयः पवित्राः नद्यः वहन्ति।\n5. भारतस्य राजधानी नयी दिल्ली अस्ति।\n6. अस्माकं देशः कृषिप्रधानः अस्ति।\n7. वयं सर्वे भारतीयः परस्परं स्नेहेन वसामः।"
+    },
+    {
+      id: "san-pyq-4",
+      subject: "sanskrit",
+      year: 2024,
+      type: "short",
+      marks: 2,
+      question: "आलसियों को आग से किसने और क्यों निकाला? (अलसकथा के आधार पर)",
+      answer: "अलसशाला में आग लगने पर भी चारों वास्तविक आलसी बाहर नहीं निकले और आपस में बातें करते रहे। अंततः एक दयालु नियोगी पुरुष (कर्मचारी) ने उनकी जान बचाने के लिए चारों आलसियों के बाल (केश) पकड़कर उन्हें बाहर निकाला।"
+    },
+    {
+      id: "eng-pyq-3",
+      subject: "english",
+      year: 2025,
+      type: "long",
+      marks: 5,
+      question: "Write a paragraph in about 60–70 words on 'Discipline' or 'Importance of Trees'.",
+      answer: "Importance of Trees:\nTrees are our best friends and the most valuable gift of nature. They give us oxygen to breathe, fruits to eat, wood for furniture, and shade in summer. Trees also prevent soil erosion, bring timely rainfall, and keep the environment cool and pollution-free. Cutting down trees causes global warming and floods. Therefore, we must plant more trees to save our Earth and secure our future."
+    },
+    {
+      id: "eng-pyq-4",
+      subject: "english",
+      year: 2024,
+      type: "short",
+      marks: 2,
+      question: "What does Humayun Kabir say about the vitality and unity of Indian culture?",
+      answer: "Humayun Kabir states that Indian culture is unique because of its remarkable capacity for unity in diversity, toleration, and assimilation. Unlike ancient Rome or Greece, Indian culture has survived continuously for thousands of years by absorbing new influences while preserving its core spirit."
     }
   ];
 

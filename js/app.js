@@ -6,7 +6,17 @@
     stats: "bseb10_stats",
     bookmarks: "bseb10_bookmarks",
     checklist: "bseb10_checklist",
-    examDate: "bseb10_exam_date"
+    examDate: "bseb10_exam_date",
+    studentName: "bseb10_student_name"
+  };
+
+  const MODEL_PAPER_SPECS = {
+    math: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + खंड-ब सब्जेक्टिव" },
+    science: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 प्रैक्टिकल" },
+    sst: { totalQ: 80, maxAttempt: 40, theoryMarks: 80, durationMin: 50, note: "80 वस्तुनिष्ठ (कोई 40 हल करें) + 20 आंतरिक" },
+    hindi: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + गद्यांश/निबंध/पत्र" },
+    sanskrit: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + अनुच्छेद/पत्र/अनुवाद" },
+    english: { totalQ: 100, maxAttempt: 50, theoryMarks: 100, durationMin: 60, note: "100 वस्तुनिष्ठ (कोई 50 हल करें) + Passage/Essay/Letter" }
   };
 
   const DEFAULT_CHECKLIST = [
@@ -177,6 +187,18 @@
       timerSeconds: 0,
       timerHandle: null
     },
+    omr: {
+      subjectId: null,
+      spec: null,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      submitted: false,
+      timerSeconds: 0,
+      totalSeconds: 0,
+      timerHandle: null,
+      quotaWarning: false
+    },
     pyqExpandedAll: false
   };
 
@@ -230,6 +252,7 @@
   function init() {
     initTheme();
     initExamDate();
+    initStudentName();
     renderSubjectPills();
     renderHomeSubjects();
     renderChecklist();
@@ -240,6 +263,7 @@
     refreshMcqChapterDropdown();
     renderMcqChapterDirectory();
     showMcqDirectory();
+    renderModelPaperSubjects();
     renderPyqs();
     refreshNoteFilters();
     renderNotes();
@@ -269,6 +293,19 @@
       localStorage.setItem(STORAGE_KEYS.examDate, input.value);
       updateDaysLeft(input.value);
     });
+  }
+
+  function initStudentName() {
+    const input = document.getElementById("studentNameInput");
+    const saved = localStorage.getItem(STORAGE_KEYS.studentName) || "";
+    input.value = saved;
+    input.addEventListener("input", () => {
+      localStorage.setItem(STORAGE_KEYS.studentName, input.value.trim());
+    });
+  }
+
+  function getStudentName() {
+    return (localStorage.getItem(STORAGE_KEYS.studentName) || "").trim() || "BSEB छात्र";
   }
 
   function updateDaysLeft(dateStr) {
@@ -334,7 +371,10 @@
     const grid = document.getElementById("homeSubjectsGrid");
     grid.innerHTML = DATA.subjects
       .map((sub) => {
-        const mcqCount = DATA.mcqs.filter((q) => q.subject === sub.id).length;
+        const subMcqs = DATA.mcqs.filter((q) => q.subject === sub.id);
+        const mcqCount = subMcqs.length;
+        const solvedCount = subMcqs.filter((q) => state.stats.attemptedIds[q.id]).length;
+        const pct = mcqCount > 0 ? Math.round((solvedCount / mcqCount) * 100) : 0;
         const pyqCount = DATA.pyqs.filter((q) => q.subject === sub.id).length;
         const noteCount = DATA.notes.filter((n) => n.subject === sub.id).length;
         return `
@@ -351,6 +391,15 @@
               <span>📝 ${mcqCount} MCQ</span>
               <span>📚 ${pyqCount} PYQ</span>
               <span>📖 ${noteCount} नोट्स</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-head">
+                <span>तैयारी प्रगति: ${solvedCount} / ${mcqCount} MCQ</span>
+                <strong>${pct}%</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
             </div>
           </div>
           <div class="subject-actions">
@@ -375,6 +424,7 @@
     document.getElementById("statAttempted").textContent = uniqueAttempted;
     document.getElementById("statAccuracy").textContent = `${acc}%`;
     document.getElementById("statTotalContent").textContent = `${totalContent}+`;
+    renderHomeSubjects();
   }
 
   function renderChecklist() {
@@ -807,6 +857,8 @@
     const total = state.quiz.questions.length;
     const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
     const keys = ["A", "B", "C", "D"];
+    const subLabel =
+      state.selectedSubject === "all" ? "सभी विषय" : getSubjectObj(state.selectedSubject).name;
 
     const summaryEl = document.getElementById("quizSummaryArea");
     document.getElementById("quizArea").classList.add("hidden");
@@ -833,16 +885,329 @@
       })
       .join("");
 
+    const resultCard = buildResultCardHTML({
+      title: `MCQ मॉक टेस्ट — ${subLabel}`,
+      score: correct,
+      maxScore: total,
+      attempted,
+      durationText: "",
+      retakeBtnId: "retakeFromSummaryBtn"
+    });
+
     summaryEl.innerHTML = `
-      <div class="summary-header">
-        <h2>🏆 परीक्षा परिणाम सारांश</h2>
-        <p style="font-size:1.25rem; margin:8px 0;">
-          स्कोर: <strong>${correct} / ${total}</strong> (${pct}%) • हल किए गए: ${attempted}
-        </p>
-        <p class="muted">${pct >= 80 ? "शाबाश! आपकी तैयारी शानदार है।" : pct >= 50 ? "अच्छा प्रयास! गलत प्रश्नों के नोट्स एक बार फिर पढ़ें।" : "चिंता न करें, शॉर्ट नोट्स पढ़कर दोबारा प्रयास करें!"}</p>
-        <button class="btn btn-primary" id="retakeFromSummaryBtn">🔄 फिर से टेस्ट शुरू करें</button>
-      </div>
+      ${resultCard}
       <div>${reviewHtml}</div>
+    `;
+  }
+
+  function getDivisionLabel(pct) {
+    if (pct >= 75) return "🏆 प्रथम श्रेणी (Distinction!)";
+    if (pct >= 60) return "🥇 प्रथम श्रेणी (1st Division)";
+    if (pct >= 45) return "🥈 द्वितीय श्रेणी (2nd Division)";
+    if (pct >= 30) return "🥉 तृतीय श्रेणी (3rd Division)";
+    return "📖 पुनः अभ्यास आवश्यक";
+  }
+
+  function buildResultCardHTML({ title, score, maxScore, attempted, durationText, retakeBtnId }) {
+    const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+    const student = getStudentName();
+    const divLabel = getDivisionLabel(pct);
+    const shareText = [
+      `🏆 BSEB कक्षा 10 — स्कोरकार्ड`,
+      `👤 छात्र: ${student}`,
+      `📘 परीक्षा: ${title}`,
+      `✅ अंक: ${score} / ${maxScore} (${pct}%)`,
+      `🏅 श्रेणी: ${divLabel}`,
+      durationText ? `⏱️ समय: ${durationText}` : "",
+      `🔗 अभी अभ्यास करें: https://aashutosh-pandey841414.github.io/bseb-class10-prep/`
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    return `
+      <div class="result-card-box">
+        <span class="badge badge-warn">🎓 BSEB 10वीं परिणाम कार्ड</span>
+        <h2>${escapeHTML(title)}</h2>
+        <p class="muted" style="margin:2px 0;">छात्र: <strong>${escapeHTML(student)}</strong></p>
+        <div class="result-score-big">${score} / ${maxScore} (${pct}%)</div>
+        <p style="margin:4px 0;"><strong>${divLabel}</strong></p>
+        <p class="muted" style="margin:4px 0;">हल किए गए प्रश्न: ${attempted}${durationText ? ` • लिया गया समय: ${durationText}` : ""}</p>
+        <div class="result-actions">
+          <button class="btn btn-secondary btn-sm" data-copy-result="${escapeHTML(shareText)}">📋 रिजल्ट कॉपी करें</button>
+          <a class="btn btn-outline btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💬 WhatsApp पर शेयर करें</a>
+          <button class="btn btn-primary btn-sm" id="${retakeBtnId}">🔄 फिर से टेस्ट दें</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== MODEL PAPER 2027 (OMR SIMULATOR) ====================
+  function renderModelPaperSubjects() {
+    const grid = document.getElementById("modelPaperSubjects");
+    grid.innerHTML = DATA.subjects
+      .map((sub) => {
+        const spec = MODEL_PAPER_SPECS[sub.id];
+        return `
+        <article class="subject-card" style="--accent:${sub.color}">
+          <div>
+            <div class="subject-card-head">
+              <div class="subject-icon">${sub.icon}</div>
+              <div>
+                <h3>${escapeHTML(sub.name)} मॉडल पेपर 2027</h3>
+                <small>${escapeHTML(spec.note)}</small>
+              </div>
+            </div>
+            <div class="subject-counts" style="margin-top:12px;">
+              <span>📝 ${spec.totalQ} में से ${spec.maxAttempt} OMR</span>
+              <span>⏱️ ${spec.durationMin} मिनट (खंड-अ)</span>
+              <span>🎯 ${spec.theoryMarks} अंक थ्योरी</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-start-omr="${sub.id}">🚀 2027 OMR पेपर शुरू करें</button>
+        </article>`;
+      })
+      .join("");
+  }
+
+  function stopOmrTimer() {
+    if (state.omr.timerHandle) {
+      clearInterval(state.omr.timerHandle);
+      state.omr.timerHandle = null;
+    }
+  }
+
+  function showModelPaperList() {
+    stopOmrTimer();
+    document.getElementById("modelPaperIntro").classList.remove("hidden");
+    document.getElementById("omrWorkspace").classList.add("hidden");
+  }
+
+  function startOmrPaper(subjectId) {
+    stopOmrTimer();
+    const spec = MODEL_PAPER_SPECS[subjectId];
+    const sub = getSubjectObj(subjectId);
+    const pool = shuffleArray(DATA.mcqs.filter((q) => q.subject === subjectId)).slice(0, spec.totalQ);
+
+    state.omr = {
+      subjectId,
+      spec,
+      questions: pool,
+      currentIndex: 0,
+      userAnswers: {},
+      submitted: false,
+      timerSeconds: spec.durationMin * 60,
+      totalSeconds: spec.durationMin * 60,
+      timerHandle: null,
+      quotaWarning: false
+    };
+
+    document.getElementById("modelPaperIntro").classList.add("hidden");
+    document.getElementById("omrWorkspace").classList.remove("hidden");
+    document.getElementById("omrSummaryArea").classList.add("hidden");
+    document.getElementById("omrSecAWrap").classList.remove("hidden");
+    document.getElementById("omrSecBWrap").classList.add("hidden");
+    document.getElementById("omrShowSecABtn").className = "btn btn-primary btn-sm";
+    document.getElementById("omrShowSecBBtn").className = "btn btn-outline btn-sm";
+    document.getElementById("omrPaperTitle").textContent = `${sub.icon} ${sub.name} मॉडल पेपर 2027`;
+
+    const timerBadge = document.getElementById("omrTimerBadge");
+    timerBadge.textContent = `⏱️ ${formatTime(state.omr.timerSeconds)}`;
+    state.omr.timerHandle = setInterval(() => {
+      state.omr.timerSeconds -= 1;
+      timerBadge.textContent = `⏱️ ${formatTime(Math.max(0, state.omr.timerSeconds))}`;
+      if (state.omr.timerSeconds <= 0) {
+        submitOmrPaper();
+      }
+    }, 1000);
+
+    renderOmrSubjective(subjectId);
+    renderOmrQuestion();
+    renderOmrBubbleGrid();
+  }
+
+  function renderOmrQuestion() {
+    const area = document.getElementById("omrQuestionArea");
+    const omr = state.omr;
+    const answeredCount = Object.keys(omr.userAnswers).length;
+    document.getElementById("omrQuotaBadge").textContent = `चयनित: ${answeredCount} / ${omr.spec.maxAttempt}`;
+
+    const q = omr.questions[omr.currentIndex];
+    if (!q) return;
+
+    const chosen = omr.userAnswers[omr.currentIndex];
+    const keys = ["A", "B", "C", "D"];
+
+    const optionsHtml = q.options
+      .map(
+        (opt, optIdx) => `
+      <button class="option-btn ${chosen === optIdx ? "selected" : ""}" data-omr-opt="${optIdx}">
+        <span class="option-key">${keys[optIdx]}</span>
+        <span>${escapeHTML(opt)}</span>
+      </button>`
+      )
+      .join("");
+
+    area.innerHTML = `
+      <div class="question-card">
+        <div class="question-meta">
+          <div class="meta-tags">
+            <span class="badge badge-info">प्रश्न ${omr.currentIndex + 1} / ${omr.questions.length}</span>
+            <span class="badge badge-warn">${escapeHTML(q.chapter)}</span>
+          </div>
+          ${
+            chosen !== undefined
+              ? `<button class="btn btn-outline btn-sm" id="omrClearAnsBtn">🧹 उत्तर हटाएं</button>`
+              : ""
+          }
+        </div>
+        ${
+          omr.quotaWarning
+            ? `<div class="explanation-box" style="margin:0 0 12px; border-left-color:var(--warn); background:var(--warn-soft);">
+                <strong>⚠️ बोर्ड नियम (${omr.spec.maxAttempt} प्रश्न सीमा):</strong> आप अधिकतम ${omr.spec.maxAttempt} प्रश्न ही हल कर सकते हैं। नया प्रश्न चुनने के लिए पहले किसी अन्य प्रश्न का "उत्तर हटाएं"।
+              </div>`
+            : ""
+        }
+        <p class="question-text">प्र. ${omr.currentIndex + 1}: ${escapeHTML(q.question)}</p>
+        <div class="options-list">${optionsHtml}</div>
+        <div class="quiz-nav-footer">
+          <button class="btn btn-outline btn-sm" id="omrPrevBtn" ${omr.currentIndex === 0 ? "disabled" : ""}>⬅ पिछला</button>
+          <button class="btn btn-primary btn-sm" id="omrNextBtn" ${omr.currentIndex === omr.questions.length - 1 ? "disabled" : ""}>अगला ➡</button>
+        </div>
+      </div>`;
+  }
+
+  function renderOmrBubbleGrid() {
+    const grid = document.getElementById("omrBubbleGrid");
+    const keys = ["A", "B", "C", "D"];
+    grid.innerHTML = state.omr.questions
+      .map((_, i) => {
+        const picked = state.omr.userAnswers[i];
+        const cls = ["omr-bubble"];
+        if (i === state.omr.currentIndex) cls.push("current");
+        if (picked !== undefined) cls.push("answered");
+        return `<button class="${cls.join(" ")}" data-omr-jump="${i}">${i + 1}${picked !== undefined ? `·${keys[picked]}` : ""}</button>`;
+      })
+      .join("");
+  }
+
+  function handleOmrOption(optIdx) {
+    if (state.omr.submitted) return;
+    const idx = state.omr.currentIndex;
+    const alreadyAnsweredThis = state.omr.userAnswers[idx] !== undefined;
+    const totalAnswered = Object.keys(state.omr.userAnswers).length;
+
+    if (!alreadyAnsweredThis && totalAnswered >= state.omr.spec.maxAttempt) {
+      state.omr.quotaWarning = true;
+      renderOmrQuestion();
+      return;
+    }
+
+    state.omr.quotaWarning = false;
+    state.omr.userAnswers[idx] = optIdx;
+    renderOmrQuestion();
+    renderOmrBubbleGrid();
+  }
+
+  function clearOmrOption() {
+    if (state.omr.submitted) return;
+    delete state.omr.userAnswers[state.omr.currentIndex];
+    state.omr.quotaWarning = false;
+    renderOmrQuestion();
+    renderOmrBubbleGrid();
+  }
+
+  function renderOmrSubjective(subjectId) {
+    const list = document.getElementById("omrSubjectiveList");
+    const items = DATA.pyqs.filter((p) => p.subject === subjectId && (p.type === "short" || p.type === "long"));
+    const typeLabel = { short: "लघु उत्तरीय", long: "दीर्घ उत्तरीय" };
+
+    if (items.length === 0) {
+      list.innerHTML = `<div class="card"><p>इस विषय के लिए सब्जेक्टिव प्रश्न जल्द जोड़े जाएंगे।</p></div>`;
+      return;
+    }
+
+    list.innerHTML = items
+      .map(
+        (p, idx) => `
+      <article class="pyq-card">
+        <div class="question-meta">
+          <div class="meta-tags">
+            <span class="badge badge-info">प्र. ${idx + 1}</span>
+            <span class="badge badge-success">${typeLabel[p.type] || p.type} (${p.marks} अंक)</span>
+          </div>
+        </div>
+        <p class="pyq-question">${escapeHTML(p.question)}</p>
+        <button class="btn btn-outline btn-sm" data-toggle-omr-sub="${p.id}">आदर्श उत्तर देखें ▼</button>
+        <div class="pyq-answer hidden" id="omr-sub-${p.id}">${escapeHTML(p.answer)}</div>
+      </article>`
+      )
+      .join("");
+  }
+
+  function submitOmrPaper() {
+    stopOmrTimer();
+    state.omr.submitted = true;
+
+    let correct = 0;
+    let attempted = 0;
+    state.omr.questions.forEach((q, i) => {
+      const picked = state.omr.userAnswers[i];
+      if (picked !== undefined) {
+        attempted++;
+        state.stats.attemptedIds[q.id] = true;
+        state.stats.totalAnswered += 1;
+        if (picked === q.answer) {
+          correct++;
+          state.stats.correctCount += 1;
+        }
+      }
+    });
+    saveJSON(STORAGE_KEYS.stats, state.stats);
+    updateDashboardStats();
+
+    const sub = getSubjectObj(state.omr.subjectId);
+    const usedSec = Math.max(0, state.omr.totalSeconds - state.omr.timerSeconds);
+    const keys = ["A", "B", "C", "D"];
+
+    document.getElementById("omrSecAWrap").classList.add("hidden");
+    document.getElementById("omrSecBWrap").classList.add("hidden");
+    const summaryEl = document.getElementById("omrSummaryArea");
+    summaryEl.classList.remove("hidden");
+
+    const reviewHtml = state.omr.questions
+      .map((q, i) => {
+        const picked = state.omr.userAnswers[i];
+        if (picked === undefined) return "";
+        const isCorrect = picked === q.answer;
+        return `
+        <div class="review-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>प्र. ${i + 1}: ${escapeHTML(q.question)}</strong>
+            <span class="badge ${isCorrect ? "badge-success" : "badge-danger"}">${isCorrect ? "सही" : "गलत"}</span>
+          </div>
+          <p style="margin:6px 0 4px;">
+            आपका उत्तर: <strong>${keys[picked]} (${escapeHTML(q.options[picked])})</strong> |
+            सही उत्तर: <strong>${keys[q.answer]} (${escapeHTML(q.options[q.answer])})</strong>
+          </p>
+          <small class="muted">${escapeHTML(q.explanation)}</small>
+        </div>`;
+      })
+      .join("");
+
+    const cardHtml = buildResultCardHTML({
+      title: `मॉडल पेपर 2027 (OMR) — ${sub.name}`,
+      score: correct,
+      maxScore: state.omr.spec.maxAttempt,
+      attempted,
+      durationText: formatTime(usedSec),
+      retakeBtnId: "retakeOmrPaperBtn"
+    });
+
+    summaryEl.innerHTML = `
+      ${cardHtml}
+      <h3 style="margin-bottom:10px;">📋 हल किए गए प्रश्नों की समीक्षा (${attempted} प्रश्न)</h3>
+      <div>${reviewHtml || `<p class="muted">आपने कोई प्रश्न हल नहीं किया था।</p>`}</div>
     `;
   }
 
@@ -1242,11 +1607,84 @@
     document.getElementById("notesChapterFilter").addEventListener("change", renderNotes);
     document.getElementById("printNotesBtn").addEventListener("click", () => window.print());
 
-    // Global Bookmark delegation
+    // Global Bookmark & Result Card Copy delegation
     document.body.addEventListener("click", (e) => {
       const bmBtn = e.target.closest("[data-bookmark-id]");
       if (bmBtn) {
         toggleBookmark(bmBtn.dataset.bookmarkId);
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-result]");
+      if (copyBtn) {
+        const txt = copyBtn.dataset.copyResult;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            copyBtn.textContent = "✅ कॉपी हो गया!";
+            setTimeout(() => { copyBtn.textContent = "📋 रिजल्ट कॉपी करें"; }, 2000);
+          });
+        }
+      }
+    });
+
+    // Model Paper 2027 (OMR) Controls
+    document.getElementById("modelPaperSubjects").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-start-omr]");
+      if (btn) startOmrPaper(btn.dataset.startOmr);
+    });
+    document.getElementById("backToModelListBtn").addEventListener("click", showModelPaperList);
+    document.getElementById("omrSubmitBtn").addEventListener("click", submitOmrPaper);
+    document.getElementById("omrShowSecABtn").addEventListener("click", () => {
+      if (state.omr.submitted) return;
+      document.getElementById("omrSecAWrap").classList.remove("hidden");
+      document.getElementById("omrSecBWrap").classList.add("hidden");
+      document.getElementById("omrShowSecABtn").className = "btn btn-primary btn-sm";
+      document.getElementById("omrShowSecBBtn").className = "btn btn-outline btn-sm";
+    });
+    document.getElementById("omrShowSecBBtn").addEventListener("click", () => {
+      if (state.omr.submitted) return;
+      document.getElementById("omrSecAWrap").classList.add("hidden");
+      document.getElementById("omrSecBWrap").classList.remove("hidden");
+      document.getElementById("omrShowSecABtn").className = "btn btn-outline btn-sm";
+      document.getElementById("omrShowSecBBtn").className = "btn btn-primary btn-sm";
+    });
+    document.getElementById("omrQuestionArea").addEventListener("click", (e) => {
+      const optBtn = e.target.closest("[data-omr-opt]");
+      if (optBtn) {
+        handleOmrOption(Number(optBtn.dataset.omrOpt));
+        return;
+      }
+      if (e.target.id === "omrClearAnsBtn") {
+        clearOmrOption();
+      } else if (e.target.id === "omrPrevBtn" && state.omr.currentIndex > 0) {
+        state.omr.currentIndex -= 1;
+        state.omr.quotaWarning = false;
+        renderOmrQuestion();
+        renderOmrBubbleGrid();
+      } else if (e.target.id === "omrNextBtn" && state.omr.currentIndex < state.omr.questions.length - 1) {
+        state.omr.currentIndex += 1;
+        state.omr.quotaWarning = false;
+        renderOmrQuestion();
+        renderOmrBubbleGrid();
+      }
+    });
+    document.getElementById("omrBubbleGrid").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-omr-jump]");
+      if (!b) return;
+      state.omr.currentIndex = Number(b.dataset.omrJump);
+      state.omr.quotaWarning = false;
+      renderOmrQuestion();
+      renderOmrBubbleGrid();
+    });
+    document.getElementById("omrSubjectiveList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-omr-sub]");
+      if (!btn) return;
+      const ansEl = document.getElementById(`omr-sub-${btn.dataset.toggleOmrSub}`);
+      const hidden = ansEl.classList.toggle("hidden");
+      btn.textContent = hidden ? "आदर्श उत्तर देखें ▼" : "उत्तर छिपाएं ▲";
+    });
+    document.getElementById("omrSummaryArea").addEventListener("click", (e) => {
+      if (e.target.id === "retakeOmrPaperBtn" && state.omr.subjectId) {
+        startOmrPaper(state.omr.subjectId);
       }
     });
 
