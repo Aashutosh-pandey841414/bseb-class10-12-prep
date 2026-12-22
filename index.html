@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>बिहार बोर्ड कक्षा 10 — मैट्रिक परीक्षा तैयारी पोर्टल (MCQ, PYQ &amp; Short Notes)</title>
-  <meta name="description" content="BSEB बिहार बोर्ड कक्षा 10 (मैट्रिक) परीक्षा की संपूर्ण तैयारी: सभी विषयों के VVI MCQ, पिछले वर्षों के प्रश्न (PYQ) और संक्षिप्त नोट्स हिंदी माध्यम में।" />
+  <title>बिहार बोर्ड कक्षा 10 &amp; 12 — मैट्रिक व इंटरमीडिएट तैयारी पोर्टल</title>
+  <meta name="description" content="BSEB बिहार बोर्ड कक्षा 10 (मैट्रिक) एवं कक्षा 12 (इंटरमीडिएट Science + Arts) परीक्षा की संपूर्ण तैयारी: VVI MCQ, PYQ, शॉर्ट नोट्स और मॉडल पेपर 2027 OMR हिंदी माध्यम में।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
       <a href="#home" class="brand" data-nav="home">
         <span class="brand-badge">BSEB</span>
         <div class="brand-text">
-          <strong>मैट्रिक तैयारी 10वीं</strong>
+          <strong id="brandTitle">मैट्रिक तैयारी 10वीं</strong>
           <small>बिहार बोर्ड • आशुतोष पांडेय</small>
         </div>
       </a>
@@ -32,6 +32,10 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="class-switcher" id="classSwitcher" role="group" aria-label="कक्षा चुनें">
+          <button class="class-btn active" data-class="10">10वीं</button>
+          <button class="class-btn" data-class="12">12वीं</button>
+        </div>
         <button id="themeToggle" class="icon-btn" title="डार्क / लाइट थीम बदलें" aria-label="थीम बदलें">🌙</button>
         <button id="mobileMenuBtn" class="icon-btn mobile-only" title="मेनू खोलें" aria-label="मेनू">☰</button>
       </div>
@@ -70,8 +74,8 @@
       <div class="hero-card">
         <div class="hero-content">
           <span class="pill-tag">🎯 लक्ष्य: 450+ अंक • प्रस्तुतकर्ता: आशुतोष पांडेय (Aashutosh Pandey)</span>
-          <h1>बिहार बोर्ड कक्षा 10 मैट्रिक परीक्षा की स्मार्ट तैयारी</h1>
-          <p>
+          <h1 id="heroTitle">बिहार बोर्ड कक्षा 10 मैट्रिक परीक्षा की स्मार्ट तैयारी</h1>
+          <p id="heroDesc">
             कम समय में सटीक रिवीजन के लिए सभी 6 विषयों के <strong>VVI वस्तुनिष्ठ प्रश्न (MCQ)</strong>,
             <strong>पिछले वर्षों के हल प्रश्न-पत्र (PYQ)</strong> और <strong>परीक्षा-उपयोगी शॉर्ट नोट्स</strong> एक ही जगह।
           </p>
@@ -79,6 +83,7 @@
             <button class="btn btn-primary" data-jump="model">📄 मॉडल पेपर 2027 (OMR)</button>
             <button class="btn btn-secondary" data-jump="mcq">📝 अध्यायवार MCQ</button>
             <button class="btn btn-outline" data-jump="notes">📖 शॉर्ट नोट्स</button>
+            <button class="btn btn-outline" id="heroSwitchClassBtn">🎓 कक्षा 12 (Inter) पर जाएं</button>
           </div>
         </div>
         <div class="hero-stats-box">
@@ -114,7 +119,7 @@
 
       <!-- Subject Overview Cards -->
       <div class="section-heading">
-        <h2>📚 सभी विषय (All BSEB Class 10 Subjects)</h2>
+        <h2 id="homeSubjectsHeading">📚 सभी विषय (All BSEB Class 10 Subjects)</h2>
         <p>किसी भी विषय को चुनकर उसके MCQ, PYQ और नोट्स सीधे खोलें</p>
       </div>
       <div class="subjects-grid" id="homeSubjectsGrid">
@@ -125,7 +130,7 @@
       <div class="two-col-grid">
         <div class="card">
           <h3>📋 बिहार बोर्ड (BSEB) परीक्षा पैटर्न व रणनीति</h3>
-          <ul class="pattern-list">
+          <ul class="pattern-list" id="homePatternList">
             <li><strong>50% वस्तुनिष्ठ (Objective):</strong> गणित, हिंदी, संस्कृत, अंग्रेजी में 100 में से कोई <strong>50 प्रश्न</strong> (1 अंक प्रत्येक) करने होते हैं।</li>
             <li><strong>विज्ञान व सामाजिक विज्ञान:</strong> 80 वस्तुनिष्ठ प्रश्नों में से कोई <strong>40 प्रश्न</strong> करने होते हैं (20 अंक प्रैक्टिकल/आंतरिक मूल्यांकन के)।</li>
             <li><strong>लघु उत्तरीय (2 अंक) व दीर्घ उत्तरीय (5 अंक):</strong> साफ-सुथरी लिखावट, बिंदुवार उत्तर और आवश्यक चित्र/सूत्र लिखने से पूरे अंक मिलते हैं।</li>
@@ -305,9 +310,9 @@
         <div class="card" style="border-left: 5px solid var(--primary);">
           <div class="panel-header" style="flex-wrap:wrap;">
             <div>
-              <span class="badge badge-warn">🆕 बिहार बोर्ड मैट्रिक परीक्षा 2027 पैटर्न</span>
-              <h2 style="margin:6px 0 4px; font-size:1.25rem;">📄 BSEB कक्षा 10 मॉडल पेपर 2027 &amp; OMR प्रैक्टिस</h2>
-              <p class="muted" style="margin:0;">
+              <span class="badge badge-warn" id="modelPaperBadge">🆕 बिहार बोर्ड मैट्रिक परीक्षा 2027 पैटर्न</span>
+              <h2 id="modelPaperTitle" style="margin:6px 0 4px; font-size:1.25rem;">📄 BSEB कक्षा 10 मॉडल पेपर 2027 &amp; OMR प्रैक्टिस</h2>
+              <p id="modelPaperDesc" class="muted" style="margin:0;">
                 बोर्ड के ताज़ा 2027 पैटर्न (100 में से कोई 50 / 80 में से कोई 40 वस्तुनिष्ठ + खंड-ब सब्जेक्टिव) के अनुसार असली OMR शीट जैसा अभ्यास करें।
               </p>
             </div>
@@ -316,7 +321,7 @@
               <button class="btn btn-outline btn-sm" data-jump="home">🏠 होम</button>
             </div>
           </div>
-          <ul class="pattern-list" style="margin-top:8px;">
+          <ul class="pattern-list" id="modelPaperRules" style="margin-top:8px;">
             <li><strong>गणित, हिंदी, संस्कृत, अंग्रेजी (100 अंक):</strong> खंड-अ में <strong>100</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>50</strong> हल करें) + खंड-ब (लघु व दीर्घ उत्तरीय)।</li>
             <li><strong>विज्ञान, सामाजिक विज्ञान (80 अंक थ्योरी + 20 प्रैक्टिकल):</strong> खंड-अ में <strong>80</strong> वस्तुनिष्ठ प्रश्न (कोई <strong>40</strong> हल करें) + खंड-ब (सब्जेक्टिव)।</li>
             <li><strong>OMR नियम:</strong> सीमा (50 या 40) पूरी होने पर आप किसी पुराने प्रश्न का उत्तर <em>Clear</em> करके दूसरा प्रश्न चुन सकते हैं।</li>
@@ -375,7 +380,7 @@
 
   <footer class="footer no-print">
     <div class="container footer-inner">
-      <p><strong>BSEB कक्षा 10 मैट्रिक तैयारी पोर्टल</strong> — बिहार विद्यालय परीक्षा समिति (SCERT/NCERT पाठ्यक्रम पर आधारित)</p>
+      <p><strong id="footerTitle">BSEB कक्षा 10 &amp; 12 परीक्षा तैयारी पोर्टल</strong> — बिहार विद्यालय परीक्षा समिति (SCERT/NCERT पाठ्यक्रम पर आधारित)</p>
       <p><strong>निर्माता / प्रस्तुतकर्ता:</strong> आशुतोष पांडेय (Aashutosh Pandey)</p>
       <p class="muted">नोट: आपका अभ्यास डेटा (स्कोर, बुकमार्क और चेकलिस्ट) आपके ब्राउज़र में सुरक्षित रहता है और बिना इंटरनेट के भी काम करता है।</p>
     </div>
@@ -383,24 +388,49 @@
 
   <!-- Data Modules (Global namespace for seamless offline file:// compatibility) -->
   <script>
-    window.BSEB_DATA = {
-      subjects: [
-        { id: "science", name: "विज्ञान", english: "Science", icon: "🔬", color: "#0ea5e9", desc: "भौतिकी, रसायन शास्त्र और जीव विज्ञान" },
-        { id: "math", name: "गणित", english: "Mathematics", icon: "📐", color: "#8b5cf6", desc: "सूत्र, प्रमेय, त्रिकोणमिति, ज्यामिति व सांख्यिकी" },
-        { id: "sst", name: "सामाजिक विज्ञान", english: "Social Science", icon: "🌍", color: "#10b981", desc: "इतिहास, भूगोल, राजनीति, अर्थशास्त्र व आपदा प्रबंधन" },
-        { id: "hindi", name: "हिंदी", english: "Hindi", icon: "✍️", color: "#f59e0b", desc: "गोधूलि भाग-2, वर्णिका भाग-2 एवं हिंदी व्याकरण" },
-        { id: "sanskrit", name: "संस्कृत", english: "Sanskrit", icon: "🕉️", color: "#ec4899", desc: "पीयूषम् भाग-2, श्लोक, अनुवाद व संस्कृत व्याकरण" },
-        { id: "english", name: "अंग्रेजी", english: "English", icon: "📘", color: "#6366f1", desc: "Panorama Part-2, Prose, Poetry व Grammar" }
-      ],
-      mcqs: [],
-      pyqs: [],
-      notes: []
+    window.BSEB_CLASSES = {
+      "10": {
+        subjects: [
+          { id: "science", name: "विज्ञान", english: "Science", icon: "🔬", color: "#0ea5e9", desc: "भौतिकी, रसायन शास्त्र और जीव विज्ञान" },
+          { id: "math", name: "गणित", english: "Mathematics", icon: "📐", color: "#8b5cf6", desc: "सूत्र, प्रमेय, त्रिकोणमिति, ज्यामिति व सांख्यिकी" },
+          { id: "sst", name: "सामाजिक विज्ञान", english: "Social Science", icon: "🌍", color: "#10b981", desc: "इतिहास, भूगोल, राजनीति, अर्थशास्त्र व आपदा प्रबंधन" },
+          { id: "hindi", name: "हिंदी", english: "Hindi", icon: "✍️", color: "#f59e0b", desc: "गोधूलि भाग-2, वर्णिका भाग-2 एवं हिंदी व्याकरण" },
+          { id: "sanskrit", name: "संस्कृत", english: "Sanskrit", icon: "🕉️", color: "#ec4899", desc: "पीयूषम् भाग-2, श्लोक, अनुवाद व संस्कृत व्याकरण" },
+          { id: "english", name: "अंग्रेजी", english: "English", icon: "📘", color: "#6366f1", desc: "Panorama Part-2, Prose, Poetry व Grammar" }
+        ],
+        mcqs: [],
+        pyqs: [],
+        notes: []
+      },
+      "12": {
+        subjects: [
+          { id: "c12-physics", name: "भौतिकी", english: "Physics (Sci)", icon: "⚡", color: "#0ea5e9", desc: "स्थिरवैद्युत, धारा, चुंबकत्व, प्रकाशिकी व आधुनिक भौतिकी" },
+          { id: "c12-chemistry", name: "रसायन शास्त्र", english: "Chemistry (Sci)", icon: "⚗️", color: "#06b6d4", desc: "विलयन, वैद्युत रसायन, तत्व, उपसहसंयोजन व कार्बनिक" },
+          { id: "c12-biology", name: "जीव विज्ञान", english: "Biology (Sci)", icon: "🧬", color: "#10b981", desc: "जनन, आनुवंशिकता, जैव प्रौद्योगिकी व पारिस्थितिकी" },
+          { id: "c12-math", name: "गणित", english: "Mathematics (Sci)", icon: "📐", color: "#8b5cf6", desc: "आव्यूह, सारणिक, अवकलन, समाकलन, सदिश व प्रायिकता" },
+          { id: "c12-history", name: "इतिहास", english: "History (Arts)", icon: "🏛️", color: "#b45309", desc: "हड़प्पा सभ्यता, मौर्य-गुप्त, भक्ति-सूफी, 1857 व गाँधी युग" },
+          { id: "c12-geography", name: "भूगोल", english: "Geography (Arts)", icon: "🌍", color: "#0d9488", desc: "मानव भूगोल, जनसंख्या, कृषि, खनिज, उद्योग व परिवहन" },
+          { id: "c12-polsci", name: "राजनीति विज्ञान", english: "Political Science (Arts)", icon: "⚖️", color: "#2563eb", desc: "राष्ट्र निर्माण, भारतीय राजनीति व समकालीन विश्व राजनीति" },
+          { id: "c12-economics", name: "अर्थशास्त्र", english: "Economics (Arts)", icon: "💹", color: "#16a34a", desc: "व्यष्टि अर्थशास्त्र (माँग-पूर्ति) एवं समष्टि (राष्ट्रीय आय-बैंकिंग)" },
+          { id: "c12-hindi", name: "हिंदी", english: "Hindi (100 Marks)", icon: "✍️", color: "#f59e0b", desc: "दिगंत भाग-2 गद्य व काव्य, प्रतिपूर्ति एवं व्याकरण" },
+          { id: "c12-english", name: "अंग्रेजी", english: "English (100 Marks)", icon: "📘", color: "#6366f1", desc: "Rainbow Part-2, Story of English & Grammar" }
+        ],
+        mcqs: [],
+        pyqs: [],
+        notes: []
+      }
     };
+    window.BSEB_DATA = window.BSEB_CLASSES["10"];
   </script>
   <script src="js/data-science.js"></script>
   <script src="js/data-math.js"></script>
   <script src="js/data-sst.js"></script>
   <script src="js/data-languages.js"></script>
+  <script src="js/c12-physics-chem.js"></script>
+  <script src="js/c12-bio-math.js"></script>
+  <script src="js/c12-arts-hist-geo.js"></script>
+  <script src="js/c12-arts-pol-eco.js"></script>
+  <script src="js/c12-lang.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
